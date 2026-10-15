@@ -13,6 +13,32 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time — never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-10-15 — the v0.3.0 release pass (the authored handoff + the naming contract + the calm footer)
+
+- `scripts/release.sh 0.3.0` completed green end-to-end (exit 0): preflight
+  (the four surfaces agree on 0.3.0) → the full QA battery (engine tests,
+  editor typecheck + 163 editor specs, format check) → the Windows exe
+  rebuilt from the current tree, staged, and re-gated
+  (`releases/phoenix-tekton_0.3.0_x64.exe`) → the runtime container tagged
+  `0.3.0` + `latest` with CLI and editor smokes ok → the devtool door image
+  rebuilt → the release-page container archive
+  (`phoenix-tekton_0.3.0_oci.tar`) saved → `SHA256SUMS` + `RELEASES.txt`
+  regenerated → the tag `v0.3.0` anchored on both remotes.
+- The pass is a MINOR-MAJOR (0.3.0) on the owner's direction: the document
+  format gains the optional card `handoff` field (the accountability line
+  authored per card in the Card Inspector; the artifact's generated
+  template stays the fallback) — older builds refuse a handoff document.
+  Batched: the status footer's stacking contract (no mid-separator jumble;
+  leading CSS rails) and the naming contract (the name chip follows the
+  live title; Save As… the deliberate copy; the rename door). The artifact
+  also stops rendering an empty "Service design interpretation" section.
+- The 0.2.0 staged set (the deterministic-zoom exe) archived mechanically
+  into `releases/archive/` (the doctrine's second live run).
+- Owner steps outstanding (no `gh` on this host): draft the GitHub Release
+  pages for `v0.1.1`/`v0.2.0`/`v0.3.0` attaching the exe/AppImage/OCI sets
+  (or point readers at the archive policy), and sync the public `main`
+  mirror via `scripts/publish-public.sh` when ready.
+
 ## 2026-10-15 — the v0.2.0 release pass (deterministic zoom archived in, card inspector card-only)
 
 - `scripts/release.sh 0.2.0` completed green end-to-end (exit 0): preflight
