@@ -18,7 +18,7 @@
  * and the status lights that mirror the engine pipeline.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Cpu, FileOutput, CheckSquare, ShieldCheck, Clock } from 'lucide-react';
+import { Cpu, FileOutput, CheckSquare, ShieldCheck, Clock, FolderOpen } from 'lucide-react';
 import fixtureYaml from '../fixtures/agentic-ai-ecommerce.yaml?raw';
 import { useBlueprintDocument, slugifyTitle, type BlueprintSetup, type LoadResult } from './core/useBlueprintDocument';
 import { engine } from './engine/engineService';
@@ -665,9 +665,19 @@ export function App() {
 
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Toolbar (PIN-style slim header): OUTPUT controls only — document
-            identity moved to the app header (standalone) */}
+        {/* Toolbar (PIN-style slim header): OUTPUT controls (document
+            identity lives in the app header) + the always-visible LOAD door
+            for the working loop — the same Open flow the nav carries. */}
         <div className="h-12 flex items-center gap-3 px-4 border-b border-gray-700 bg-gray-900 shrink-0">
+          <button
+            type="button"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold bg-brand-primary/20 border border-brand-secondary text-white rounded-md hover:brightness-110 transition-colors motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-secondary"
+            title="Load a blueprint file — .yaml or .json, auto-detected (the Open Blueprint flow)."
+            onClick={flowOpen}
+          >
+            <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
+            Load YAML
+          </button>
           {/* Output format is no longer a choice — the CMS fragment was removed
               at the public cut; the chip announces the fixed state. */}
           <span
@@ -972,6 +982,12 @@ export function App() {
         onStartWithTemplate={(templateId) => {
           setInviteOpen(false);
           startFromTemplate(templateId);
+        }}
+        onOpenFile={() => {
+          // The boot door for outside-worked files: dismiss (the state is
+          // clean here — the discard guard inside flowOpen still protects).
+          setInviteOpen(false);
+          flowOpen();
         }}
         onDismiss={(neverAgain) => {
           setInviteOpen(false);

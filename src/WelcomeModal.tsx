@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Compass, BookOpen, Flame } from 'lucide-react';
+import { Compass, BookOpen, Flame, FolderOpen } from 'lucide-react';
 import { ModalCard } from './ModalCard';
 
 export interface WelcomeModalProps {
   isOpen: boolean;
   onStartWizard(): void;
   onStartWithTemplate(templateId: string): void;
+  /** Open a blueprint file worked outside the app (.yaml/.json). */
+  onOpenFile(): void;
   /** Dismissal; `neverAgain` = the user opted out of the boot invitation. */
   onDismiss(neverAgain: boolean): void;
 }
@@ -47,7 +49,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
         </p>
       </div>
 
-      <div className="px-10 mt-8 grid md:grid-cols-2 gap-6">
+      <div className="px-10 mt-8 grid md:grid-cols-3 gap-5">
         <button
           type="button"
           className="p-6 bg-white/10 border border-white/20 rounded-lg text-left transition-all backdrop-blur-lg hover:bg-white/20 hover:border-white/30 shadow-lg motion-reduce:transition-none"
@@ -83,6 +85,25 @@ export function WelcomeModal(props: WelcomeModalProps) {
           <p className="mt-2 text-xs text-gray-200 leading-relaxed">
             Open the agentic AI e-commerce example — a complete, published
             blueprint to learn from.
+          </p>
+        </button>
+
+        <button
+          type="button"
+          className="p-6 bg-white/10 border border-white/20 rounded-lg text-left transition-all backdrop-blur-lg hover:bg-white/20 hover:border-white/30 shadow-lg motion-reduce:transition-none"
+          onClick={props.onOpenFile}
+        >
+          <div className="flex items-center">
+            <div className="p-3 bg-white/20 rounded-lg shrink-0" aria-hidden="true">
+              <FolderOpen className="h-7 w-7 text-white" />
+            </div>
+            <h3 className="ml-4 text-base font-semibold text-white text-balance">
+              Open a blueprint file
+            </h3>
+          </div>
+          <p className="mt-2 text-xs text-gray-200 leading-relaxed">
+            Load a <code>.yaml</code>/.json document worked outside the app —
+            hand-written, exported earlier, or shared with you.
           </p>
         </button>
       </div>

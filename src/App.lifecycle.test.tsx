@@ -232,6 +232,23 @@ describe('App blueprint lifecycle', () => {
     );
   });
 
+  it('the toolbar\'s Load YAML is the always-visible door into the Open flow', async () => {
+    // Outside-worked files load through the SAME Open Blueprint verb — the
+    // discard guard, the parse, the clean land. The toolbar carries the
+    // door; the nav stays the lifecycle hub.
+    harness.opened = { name: 'Outside work.yaml', text: 'x', format: 'yaml' };
+    render(<App />);
+    await waitFor(() =>
+      expect(screen.getByTestId('doc-name').textContent).toBe('sample-blueprint'),
+    );
+    fireEvent.click(screen.getByTitle(/Load a blueprint file/));
+    await waitFor(() =>
+      expect(screen.getByTestId('doc-name').textContent).toBe('sample-blueprint'),
+    );
+    expect(screen.queryByTestId('dirty-dot')).toBeNull(); // the Open lands clean
+    expect(screen.queryByRole('dialog')).toBeNull(); // no guard needed on clean boot
+  });
+
   describe('the naming contract — the name IS the title', () => {
     async function bootRecalled(): Promise<HTMLInputElement> {
       // A recalled doc whose FILE name doesn't match its title: the exact

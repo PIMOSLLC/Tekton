@@ -7,6 +7,7 @@ describe('WelcomeModal — the boot-time setup invitation', () => {
     const calls = {
       wizard: 0,
       template: [] as string[],
+      openFile: 0,
       dismiss: [] as boolean[],
     };
     render(
@@ -16,22 +17,26 @@ describe('WelcomeModal — the boot-time setup invitation', () => {
           calls.wizard += 1;
         }}
         onStartWithTemplate={(id) => calls.template.push(id)}
+        onOpenFile={() => {
+          calls.openFile += 1;
+        }}
         onDismiss={(neverAgain) => calls.dismiss.push(neverAgain)}
       />,
     );
     return calls;
   };
 
-  it('invites with the two starting paths', () => {
+  it('invites with the three starting paths', () => {
     harness();
     expect(screen.getByText('Welcome to Phoenix Tekton')).toBeDefined();
     expect(screen.getByText(/setup wizard/)).toBeDefined();
     expect(screen.getByText(/finished example/)).toBeDefined();
+    expect(screen.getByText(/Open a blueprint file/)).toBeDefined();
   });
 
   it('renders nothing when closed', () => {
     const { container } = render(
-      <WelcomeModal isOpen={false} onStartWizard={() => {}} onStartWithTemplate={() => {}} onDismiss={() => {}} />,
+      <WelcomeModal isOpen={false} onStartWizard={() => {}} onStartWithTemplate={() => {}} onOpenFile={() => {}} onDismiss={() => {}} />,
     );
     expect(container.firstChild).toBeNull();
   });
@@ -53,6 +58,13 @@ describe('WelcomeModal — the boot-time setup invitation', () => {
     const calls = harness();
     fireEvent.click(screen.getByText(/Read a finished example first/));
     expect(calls.template).toEqual(['agentic-ai-ecommerce']);
+  });
+
+  it('the file card opens the outside-work load flow', () => {
+    const calls = harness();
+    fireEvent.click(screen.getByText(/Open a blueprint file/));
+    expect(calls.openFile).toBe(1);
+    expect(calls.dismiss).toEqual([]);
   });
 
   it('the checkbox + Not now opts the user out of future invitations', () => {

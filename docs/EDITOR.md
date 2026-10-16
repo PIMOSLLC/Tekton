@@ -16,8 +16,8 @@ canvas is always visible while you shape the document.
 ## The shell
 
 - **StudioNav** — collapsible: a 56px icon rail or a 240px labeled menu. The
-  menu groups: **Document** (New · Open · Save · Save JSON), **Author**
-  (Visual Architect · YAML · Theme), and **Ship** (Export).
+  menu groups: **Document** (New · Open · Save · Save JSON · Save As…),
+  **Author** (Visual Architect · YAML · Theme), and **Ship** (Export).
 - **AppHeader** — brand + the document's identity: the blueprint's NAME — its
   title, slugified, updated live while you type. The chip is the **rename
   door**: one click opens the Visual Architect focused on the Title field.
@@ -124,11 +124,15 @@ lane tint are **navigable**: "fix →" opens that lane's tint editor.
   ripples bank until a notch's worth accrues, so trackpads stay precise),
   button presses 15%, double-click 20% — one family of deliberate amounts,
   clamped 15%–300%, never momentum-tossed by the raw delta.
-- **Toolbar** — the Ship zone in three grouped clusters (view state, canvas
-  tools, export pair). Export writes the **pair**: `slug-standalone.html`
+- **Toolbar** — the working loop's always-visible controls: **Load YAML**
+  (the door for files worked outside the app — `.yaml`/`.json`,
+  auto-detected; the same Open Blueprint flow, discard-guarded), the
+  build/preview view switch, the data-format choice, and the standalone
+  chip. Export writes the **pair**: `slug-standalone.html`
   (the self-contained interactive artifact) + the data layer
-  (`slug.yaml`/`slug.json`, per the toolbar choice) — the same artifact Save
-  writes, in the same shape.
+  (`slug.yaml`/`slug.json`, per the data-format choice) — the same artifact
+  Save writes, in the same shape. The welcome invitation carries the same
+  load door at boot.
 
 ## Panels, focus, and one-layer-at-a-time
 

@@ -13,6 +13,16 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
+### Editor — the load door for outside-worked files
+
+- Loading a blueprint written outside the app gets always-visible doors:
+  the toolbar's **Load YAML** button (the working loop's door — same Open
+  Blueprint flow, discard-guarded, `.yaml`/`.json` auto-detected) and a
+  third action card on the boot invitation ("Open a blueprint file") — the
+  welcome modal now offers all three starts: guided wizard, finished
+  example, or your own file. The nav's Open stays the lifecycle hub;
+  specs pin the door and the welcome card.
+
 ## [0.3.0] — 2026-10-15
 
 The card-accountability pass: the handoff becomes authorable (a document-

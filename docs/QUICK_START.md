@@ -19,6 +19,11 @@ shortest path from install to a first export; the user guide
 The studio boots with the bundled worked example already loaded — that is a
 real blueprint you can inspect before authoring anything. To start fresh:
 
+- **Open a blueprint file** — the welcome invitation's third card (or the
+  toolbar's **Load YAML** button, or New → Open in the nav) loads any
+  `.yaml`/`.json` document worked outside the app: hand-written, exported
+  earlier, or shared with you. Auto-detected; unsaved work is confirmed
+  before it's replaced.
 - **New** in StudioNav → pick a **template** (a worked example or the
   commented starter) or **From scratch** — the setup wizard walks four
   steps: identity (eyebrow/title/intro), **stages**, **lanes**.
