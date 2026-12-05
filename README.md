@@ -23,8 +23,8 @@ A service blueprint in Tekton is a grid: **stages** are the columns (the flow of
 **Run the studio in a container** (no native toolchain needed):
 
 ```sh
-git clone <repository-url>            # the public repo URL ships with the release
-cd phoenix-Tekton
+git clone https://github.com/PIMOSLLC/Tekton.git
+cd Tekton
 podman build -t phoenix-tekton .      # or: docker build -t phoenix-tekton .
 podman compose up -d                  # → open http://localhost:6041
 ```
@@ -87,6 +87,10 @@ Themes may be omitted entirely (you get the default palette, still linted), tune
 | Document | Contents |
 |---|---|
 | [**docs/QUICK_START.md**](docs/QUICK_START.md) | The short path: boot the studio, shape stages and lanes, fill card slots, preview, and export your first blueprint in ten minutes |
+| [**docs/WALKTHROUGH_FIRST_BLUEPRINT.md**](docs/WALKTHROUGH_FIRST_BLUEPRINT.md) | The beginner walkthrough: boot to exported artifact, every step and screen as screenshots from the running studio |
+| [**docs/WALKTHROUGH_THEMING.md**](docs/WALKTHROUGH_THEMING.md) | Theme presets, token tuning, and reading the WCAG contrast verdicts like a gate |
+| [**docs/WALKTHROUGH_EXPORT_AND_SHARE.md**](docs/WALKTHROUGH_EXPORT_AND_SHARE.md) | The artifact out in the world: the export pair, embeds, print, and the zero-requests check |
+| [**docs/WALKTHROUGH_CLI_CI.md**](docs/WALKTHROUGH_CLI_CI.md) | The headless engine for beginners: the three commands, real output, and a pipeline gate |
 | [**docs/AUTHORING.md**](docs/AUTHORING.md) | The complete YAML authoring format: every field, the lane kinds, the theme token inventory, and the engine's structural rules |
 | [**docs/EDITOR.md**](docs/EDITOR.md) | The studio user guide: document lifecycle, panels, theme editor, contrast-lint workflows, and canvas controls |
 | [**docs/CLI.md**](docs/CLI.md) | The `tekton` CLI: commands, flags, output naming, exit behavior, and container usage |

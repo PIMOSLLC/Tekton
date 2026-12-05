@@ -11,8 +11,6 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
-Nothing queued yet.
-
 ### Editor: the load door for outside-worked files
 
 - Loading a blueprint written outside the app gets always-visible doors:
@@ -22,6 +20,24 @@ Nothing queued yet.
   welcome modal now offers all three starts: guided wizard, finished
   example, or your own file. The nav's Open stays the lifecycle hub;
   specs pin the door and the welcome card.
+
+### Docs: the walkthrough series (the beginner-first tours)
+
+- Four walkthrough guides give new users the hands-on path the reference
+  docs assume: **your first blueprint** (boot to exported artifact, every
+  step and screen), **theme it and pass the WCAG gate**, **export, share,
+  and print**, and **the CLI and CI**. Each guide states its time, its
+  prerequisites, defines its terms, shows the actual screens, and ends with
+  routes onward; no service-design jargon is assumed anywhere.
+- Eleven screenshots from the running studio land in `docs/assets/` and
+  ship with the docs: the welcome invitation, the studio and its navigation,
+  four setup-wizard moments, the Card Inspector, the theme panel, the
+  contrast-lint verdicts, and the live render with its card drawer open.
+- The quick start's doors go release-neutral: stale version-pinned example
+  commands (an old rpm tag and container tag) now point at
+  [releases/README.md](../releases/README.md) so the guide stops rotting at
+  every pass; the README gains the real clone URL and the walkthrough rows
+  in its documentation table.
 
 ## [0.3.0] - 2026-10-15
 

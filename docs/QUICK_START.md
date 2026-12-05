@@ -10,8 +10,8 @@ shortest path from install to a first export; the user guide
 
 | Door | Command |
 |---|---|
-| **Desktop** | Install a release artifact. Fedora: `sudo dnf install ./phoenix-tekton-0.1.1-1.x86_64.rpm`; portable Linux: `chmod +x` the AppImage and run; Windows: double-click the verify-gated exe |
-| **Container** | `podman run -d -p 6041:6041 phoenix-tekton:0.1.1` → open `http://localhost:6041` |
+| **Desktop** | Install a release artifact; the current set (the Fedora rpm, the portable AppImage, the verify-gated Windows exe) lives in [releases/README.md](../releases/README.md) |
+| **Container** | `podman run -d -p 6041:6041 phoenix-tekton` → open `http://localhost:6041` (the release container carries the studio; usage notes in [releases/README.md](../releases/README.md)) |
 | **Dev server** | `npm run dev` (port 6041) → `http://localhost:6041` |
 
 ## 2 · Your first document
@@ -67,6 +67,15 @@ real blueprint you can inspect before authoring anything. To start fresh:
 
 ## Where to go deeper
 
+- **[Walkthrough: your first blueprint](WALKTHROUGH_FIRST_BLUEPRINT.md)**:
+  this same journey, unhurried: every step, screen, and checkpoint as
+  screenshots from the running studio
+- **[Walkthrough: theme it and pass the WCAG gate](WALKTHROUGH_THEMING.md)**:
+  presets, token tuning, reading the contrast verdicts
+- **[Walkthrough: export, share, and print](WALKTHROUGH_EXPORT_AND_SHARE.md)**:
+  the artifact out in the world: files, embeds, print
+- **[Walkthrough: the CLI and CI](WALKTHROUGH_CLI_CI.md)**: the same engine
+  headless: three commands and a pipeline gate
 - **[EDITOR.md](EDITOR.md)**: the studio user guide covering panels, the theme editor,
   contrast-lint workflows, and focus rules
 - **[AUTHORING.md](AUTHORING.md)**: the YAML document, field by field
