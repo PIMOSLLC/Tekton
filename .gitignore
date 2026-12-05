@@ -6,7 +6,10 @@ dist/
 /*.html
 !index.html
 /fixtures/*.html
-/Resources/*.html
+# Local QA evidence and working outputs: kept on this box, never gated into a
+# public push (owner direction: build-host internals are gate-enforced).
+/Resources/
+/out/
 src/engine/blueprint_wasm*
 logs/
 !logs/README.md
