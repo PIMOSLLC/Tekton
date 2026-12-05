@@ -4,7 +4,7 @@ All notable changes to Phoenix Tekton are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning follows
 [SemVer](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased] — the tracker (impact decides the bump, not count)
+## [Unreleased] (the tracker)
 
 The queued phase-3 arcs accumulate here; a release pass stamps the section
 with its version and date. Docs/tests/tooling-only moves = patch; every
@@ -13,33 +13,33 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
-### Editor — the load door for outside-worked files
+### Editor: the load door for outside-worked files
 
 - Loading a blueprint written outside the app gets always-visible doors:
-  the toolbar's **Load YAML** button (the working loop's door — same Open
+  the toolbar's **Load YAML** button (the working loop's door: same Open
   Blueprint flow, discard-guarded, `.yaml`/`.json` auto-detected) and a
-  third action card on the boot invitation ("Open a blueprint file") — the
+  third action card on the boot invitation ("Open a blueprint file"). The
   welcome modal now offers all three starts: guided wizard, finished
   example, or your own file. The nav's Open stays the lifecycle hub;
   specs pin the door and the welcome card.
 
-## [0.3.0] — 2026-10-15
+## [0.3.0] - 2026-10-15
 
 The card-accountability pass: the handoff becomes authorable (a document-
-format change — hence the minor-major), the blueprint's name follows its
+format change, hence the minor-major), the blueprint's name follows its
 title, and the status footer reads calm at every width.
 
-### Engine + editor — the authored handoff (document-model arc)
+### Engine + editor: the authored handoff (document-model arc)
 
-- The drawer's HANDOFF is authorable now — the accountability line was a
+- The drawer's HANDOFF is authorable now; the accountability line was a
   hardcoded template (the only drawer text nothing could write). Each card
   carries an optional `handoff:` (the author's voice, entered in the Card
-  Inspector beside title and blurb — the level it belongs to); the
+  Inspector beside title and blurb, where it belongs); the
   artifact's drawer uses the authored line when present and the generated
   template when not, so even a half-authored blueprint always reads an
   accountability line into the next stage. The document format gains the
   optional field (existing documents load byte-identical; the strict model
-  means older builds refuse a handoff document — hence a minor-major
+  means older builds refuse a handoff document, hence a minor-major
   release: 0.3.0).
 - Two artifact defects fixed with it: an empty lane interpretation no
   longer renders its "Service design interpretation" heading with an empty
@@ -47,58 +47,58 @@ title, and the status footer reads calm at every width.
   teaching template gains one authored-handoff example (YAML + JSON
   parity). The wasm bindings rebuilt with the engine.
 
-### Editor — the status footer stacks, never jumbles
+### Editor: the status footer stacks, never jumbles
 
 - The footer's identity holds at width: the brand reads ONE line (nowrap +
-  ellipsis — it never wraps mid-separator into clipped stacked lines, the
+  ellipsis: it never wraps mid-separator into clipped stacked lines, the
   jumble the owner caught in 0.2.0's narrow viewport); when the row is too
   narrow for brand + all five lights (the autosave stamp is wide), the
-  footer stacks — the lights capsule moves wholesale onto a second,
+  footer stacks: the lights capsule moves wholesale onto a second,
   right-anchored row and, when narrower, wraps its lights into tidy
   internal rows (the capsule yields before the brand does). The
   inter-light divider became each light's leading CSS rail: a stacked row
   starts with its own rail and never strands a hanging "|" at a row's end
   (the wrap-boundary blemish the screenshots exposed).
 
-### Editor — the blueprint's name is editable, and it IS its title
+### Editor: the blueprint's name is editable, and it IS its title
 
 - The naming contract finally matches the words: the header's name chip now
   follows the Title field LIVE (it used to stick to a saved/remembered file
-  name forever — the owner's exact question: "how do I change the current
+  name forever; the owner's exact question was "how do I change the current
   blueprint name?"), every Save/Save-JSON/Export derives the file name from
   the live title (a retitle renames at the next save), and the header chip
-  is the rename door — one click opens the Visual Architect focused on the
+  is the rename door: one click opens the Visual Architect focused on the
   Title field. **Save As…** lands in the nav's Document group: the
-  deliberate copy (a name + YAML/JSON of your choice, saved once — the
+  deliberate copy (a name + YAML/JSON of your choice, saved once; the
   blueprint's own name stays its title), on the shared ModalCard frame with
   the resolved file name announced. Specs pin all four behaviors; the docs
   state the contract.
 
-## [0.2.0] — 2026-10-15
+## [0.2.0] - 2026-10-15
 
 The canvas-feel and card-ownership pass: the wheel zoom becomes deliberate
 (the owner tested it live), the quick start guide lands, the Card Inspector
 carries only card-level edits, and every retired release binary now archives.
 
-### Editor — canvas behavior
+### Editor: canvas behavior
 
 - Wheel zoom is deterministic (owner-reported: the wheel jumped to the
   zoom ceiling in one flick). The library's wheel channel couples the step
-  to the raw delta magnitude — a Chrome notch's ≈±100px delta × the 0.15
-  step asked for +15 per tick — and it is replaced by a quantized wheel
+  to the raw delta magnitude: a Chrome notch's ≈±100px delta × the 0.15
+  step asked for +15 per tick. That channel is replaced by a quantized wheel
   channel that owns the canvas: micro-ripples bank into a residue; each
   ~100px crossing fires exactly one multiplicative step (×1.07,
   cursor-anchored, clamped 15%–300%, 100ms easeOut / 0ms under
   `prefers-reduced-motion`; Firefox line-mode deltas convert at the line
   height; horizontal-dominant wheel swipes never masquerade as zoom). The
-  zoom family aligns — buttons ±0.15 (was the library's +0.5 default),
-  double-click ±0.2 (was 0.4) — and the % readout now tracks the library's
+  zoom family aligns (buttons ±0.15, was the library's +0.5 default;
+  double-click ±0.2, was 0.4), and the % readout now tracks the library's
   per-frame `onTransform` callbacks, so the live number never drifts from
   the canvas.
 
-### Editor — the Card Inspector is card-only
+### Editor: the Card Inspector is card-only
 
-- The lane-interpretation field that rode in the Card Inspector is removed —
+- The lane-interpretation field that rode in the Card Inspector is removed;
   a lane-level edit does not belong in a card-level drawer (the owner's
   catch). The interpretation's single editable home is the Architect panel's
   lane editor, where it already lived; the hook's one-purpose
@@ -110,44 +110,44 @@ carries only card-level edits, and every retired release binary now archives.
 ### Documentation
 
 - The quick start guide (`docs/QUICK_START.md`) is the short path from
-  install to a first export — three boot doors, the two-minute recipe
+  install to a first export: three boot doors, the two-minute recipe
   (shape stages → shape lanes → fill dashed slots → preview → export),
   the born-from-slots model, and the preview gate; linked from the README's
   docs table and the top of the user guide.
 - The card model is stated end to end in the user guide: a new
-  "Cards — born from slots" section in `docs/EDITOR.md` closes the gap
+  "Cards: born from slots" section in `docs/EDITOR.md` closes the gap
   (a card is born by clicking the dashed Untitled slot at its lane × stage
-  intersection and giving it a title — there are no add/remove-card
-  controls; stages and lanes make slots; empty slots are the work list and
-  the preview/export gate), with `docs/AUTHORING.md` cross-linking the
+  intersection and giving it a title; there are no add/remove-card
+  controls, stages and lanes make slots, and empty slots are the work list
+  and the preview/export gate), with `docs/AUTHORING.md` cross-linking the
   format-level rule. The Build canvas's always-visible toolbar hint names
   the creation affordance directly ("dashed slots create") instead of
   leaving the only hint to the gate banner that shows while slots remain
   unfilled.
 
-### Release discipline — tooling + docs
+### Release discipline: tooling + docs
 
 - Retired release binaries archive instead of dying: every pass MOVES the
   superseded staged set into `releases/archive/` (a local-only, gitignored
-  resources folder for now — owner direction). `scripts/release.sh` performs
+  resources folder for now; owner direction). `scripts/release.sh` performs
   the move (tracked exe/rpm leave the index with it); the checksum manifest
   stays archive-free by construction; the retrieval-and-verification
   playbook lives in `releases/README.md`. The 0.1.0 retired set landed there
   when the policy landed: the exe and rpm recovered byte-exact from git
   history, the container archive re-saved from the surviving
-  `phoenix-tekton:0.1.0` image (the 0.1.0 AppImage predates the policy — see
+  `phoenix-tekton:0.1.0` image (the 0.1.0 AppImage predates the policy; see
   the README note).
 
-## [0.1.1] — 2026-10-15
+## [0.1.1] - 2026-10-15
 
-The packaged preview pass — one bug, every desktop surface.
+The packaged preview pass: one bug, every desktop surface.
 
-### Fixed — desktop
+### Fixed (desktop)
 
 - The packaged preview is interactive again (exe · appimage · rpm): the
   artifact's per-document interaction script was refused inside the preview
   frame because an srcdoc iframe inherits the production CSP, whose fixed
-  hash list can never cover a per-document script — the v0.1.0 exe
+  hash list can never cover a per-document script, so the v0.1.0 exe
   rendered a dead-static preview (the owner caught it on the Focus
   layer dropdown; the dev server, CSP-free, always worked). The
   preview now travels through a `blueprint-preview://` custom-protocol
@@ -159,26 +159,26 @@ The packaged preview pass — one bug, every desktop surface.
   under the exact production CSP in a Chromium engine; the exe carries the
   same shell code.
 
-## [0.1.0] — 2026-10-12
+## [0.1.0] - 2026-10-12
 
 First public release: the blueprint engine, the visual editor, the CLI, and
-the desktop shell — one document format, one engine, three surfaces.
+the desktop shell. One document format, one engine, three surfaces.
 
-### Engine — `blueprint-core` (pure Rust, wasm32-clean)
+### Engine: `blueprint-core` (pure Rust, wasm32-clean)
 
-- The document model: strict serde (YAML canonical, JSON round-trip) —
+- The document model: strict serde (YAML canonical, JSON round-trip) over
   `meta` / `stats` / `stages` / `lanes` (8 semantic kinds) / `note` / `theme`
 - Structural validation with card-positioned issues
 - The WCAG 2.2 contrast linter: every card-text and stage-tag pair against
   every lane tint, AA + AAA verdicts, spec-accurate relative luminance and
   large-text thresholds, engine-computed replacement suggestions
 - Rendering (full standalone HTML, the self-contained artifact) with the
-  refusal gate — an inaccessible or malformed document never ships as HTML
-- Print fidelity: the artifact prints AS it reads — the shipped `@media
+  refusal gate: an inaccessible or malformed document never ships as HTML
+- Print fidelity: the artifact prints AS it reads. The shipped `@media
   print` rules force exact print colors, so the navy band, the line-of-
   interaction bands, and the lane tints land on paper (a golden render test
   guards the rule against regression)
-- The CMS fragment export retired at the public cut — one render target
+- The CMS fragment export retired at the public cut; one render target
   remains, with the format axis kept as a positional API slot
 - 34-token theme system with audited presets: light default, dark studio,
   and two AAA high-contrast themes
@@ -215,7 +215,7 @@ the desktop shell — one document format, one engine, three surfaces.
 
 - The Tauri 2 shell for Windows (x64 exe) and Linux (AppImage, rpm)
 - The strict webview CSP with hash-allowlisted scripts and wasm-safe eval
-- The `custom-protocol` build gate — a plain-cargo cross-compile cannot
+- The `custom-protocol` build gate: a plain-cargo cross-compile cannot
   silently ship a dev-mode exe (`scripts/verify-windows-exe.sh` refuses it:
   every built asset must be present in the binary)
 - The container image (Podman/Docker): the studio + CLI, wasm built fresh
@@ -225,10 +225,10 @@ the desktop shell — one document format, one engine, three surfaces.
 
 ### Release tooling
 
-- `scripts/publish-public.sh` — the QA-gated only door to the public mirror:
+- `scripts/publish-public.sh`, the QA-gated only door to the public mirror:
   content gates (the retired export and the build-host internals refuse),
   the full battery, fast-forward-only pushes (public history is append-only)
-- `scripts/release.sh` — the gated release pass: preflight (branch, clean
+- `scripts/release.sh`, the gated release pass: preflight (branch, clean
   tree, four-surface version coherence) → QA → the verify-gated exe (staged
   + re-gated) → version-tagged containers + smokes → the staging manifest
   (SHA256SUMS + the RELEASES.txt running narrative) → the v-tag on both
@@ -238,6 +238,6 @@ the desktop shell — one document format, one engine, three surfaces.
 
 - The public docs set: AUTHORING, EDITOR, CLI, ARCHITECTURE,
   DESKTOP_RELEASES, CONTRIBUTING, SECURITY, this changelog
-- docs/PUBLICATION_LOG.md — the running record of everything that moves to
+- `docs/PUBLICATION_LOG.md`, the running record of everything that moves to
   either remote (the split mirror: internal Gitea origin = the source of
   truth; the public GitHub mirror = main only)

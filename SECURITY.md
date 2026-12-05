@@ -16,20 +16,20 @@ disclosure credit on request.
 | Version | Supported |
 |---|---|
 | 0.1.x | ✅ current |
-| earlier | ❌ — patch up to 0.1.x |
+| earlier | ❌ no; patch up to 0.1.x |
 
 ## Threat model notes
 
 What ships in a release and where risk lives:
 
-- **The exported blueprint HTML is static, self-contained content** — no
+- **The exported blueprint HTML is static, self-contained content**: no
   network calls, so rendering a blueprint is local-only behavior. Documents
   are author-controlled files; treat untrusted `.yaml`/`.json` like you would
   untrusted media: the parsers (serde + the web-side loaders) fail closed on
   malformed input, but local file hygiene still applies.
-- **The engine runs in-memory only** — `blueprint-core` has no I/O; nothing
+- **The engine runs in-memory only**: `blueprint-core` has no I/O; nothing
   in the engine reads disks or networks. The CLI reads the document you pass
   and writes the output file you specify; the desktop shell uses the OS
   WebView2/WebKit runtimes with a strict CSP.
-- **Autosaved browser work** lives in that browser's localStorage only —
-  browser-mode is the container/preview path; nothing syncs anywhere.
+- **Autosaved browser work** lives in that browser's localStorage only
+  (browser-mode is the container/preview path); nothing syncs anywhere.

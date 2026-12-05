@@ -1,20 +1,20 @@
 # Phoenix Tekton
 
-**Service blueprint studio** — a desktop application and headless engine that authors, WCAG-lints, and exports interactive service blueprints.
+**Service blueprint studio**: a desktop application and headless engine that authors, WCAG-lints, and exports interactive service blueprints.
 
-τέκτων — "builder, craftsman" — the root of "architect."
+τέκτων ("builder, craftsman") is the root of "architect."
 
-A service blueprint in Tekton is a grid: **stages** are the columns (the flow of time), **lanes** are the rows (who or what does the work), and every lane×stage intersection is one **card**. The document lives in a strict, git-friendly YAML format; the visual editor is a view of the same document; and the engine renders each blueprint as a **single self-contained HTML file** — a real interactive artifact you can hand to a client, embed in a site, or print.
+A service blueprint in Tekton is a grid: **stages** are the columns (the flow of time), **lanes** are the rows (who or what does the work), and every lane×stage intersection is one **card**. The document lives in a strict, git-friendly YAML format; the visual editor is a view of the same document; and the engine renders each blueprint as a **single self-contained HTML file**: a real interactive artifact you can hand to a client, embed in a site, or print.
 
-[Live example: the agentic-AI e-commerce blueprint](https://www.delminquoelcunningham.com/interactive-service-blueprint-agentic-ecommerce/) — rendered by this engine, deployed as-is.
+[Live example: the agentic-AI e-commerce blueprint](https://www.delminquoelcunningham.com/interactive-service-blueprint-agentic-ecommerce/), rendered by this engine and deployed as-is.
 
 ## Highlights
 
-- **Pure Rust engine** (`crates/blueprint-core`): document model, structural validation, WCAG 2.2 contrast linting, dual-format rendering — no I/O, no async runtime, compiles to `wasm32-unknown-unknown` (the same engine runs in the browser editor as wasm and on the CLI natively).
-- **Accessibility is a gate, not a feature**: the engine lints every palette *before* rendering — an inaccessible theme refuses to ship. 31 contrast pairs (card text and stage tags against every lane tint) get AA/AAA verdicts; a failing tint carries an engine-computed replacement suggestion.
-- **Headless-first authoring**: the YAML document is the blueprint; the editor, the CLI, and the engine all read the same artifact. A blueprint can be written entirely by hand or scripted — no GUI required.
+- **Pure Rust engine** (`crates/blueprint-core`): document model, structural validation, WCAG 2.2 contrast linting, dual-format rendering; no I/O, no async runtime, and it compiles to `wasm32-unknown-unknown` (the same engine runs in the browser editor as wasm and on the CLI natively).
+- **Accessibility is a gate, not a feature**: the engine lints every palette *before* rendering, so an inaccessible theme refuses to ship. 31 contrast pairs (card text and stage tags against every lane tint) get AA/AAA verdicts; a failing tint carries an engine-computed replacement suggestion.
+- **Headless-first authoring**: the YAML document is the blueprint; the editor, the CLI, and the engine all read the same artifact. A blueprint can be written entirely by hand or scripted, with no GUI required.
 - **Self-contained exports**: one HTML file, zero external requests, print-ready, keyboard-complete, `prefers-reduced-motion` aware.
-- **Three tiers of theme**: the light default, a dark studio preset, and two AAA high-contrast presets (7:1 on normal text) — all audited by dedicated engine tests.
+- **Three tiers of theme**: the light default, a dark studio preset, and two AAA high-contrast presets (7:1 on normal text), all audited by dedicated engine tests.
 
 ![The Tekton studio](design/mockups/tekton-default.svg)
 
@@ -29,19 +29,19 @@ podman build -t phoenix-tekton .      # or: docker build -t phoenix-tekton .
 podman compose up -d                  # → open http://localhost:6041
 ```
 
-**Run the editor from source** (the wasm engine ships pre-built with the repo — refresh with `npm run wasm` after engine changes):
+**Run the editor from source** (the wasm engine ships pre-built with the repo; refresh it with `npm run wasm` after engine changes):
 
 ```sh
 npm install && npm run dev            # → http://localhost:6041
 ```
 
-**Use the CLI** (headless, CI-friendly — validate, lint, render):
+**Use the CLI** (headless and CI-friendly: validate, lint, render):
 
 ```sh
 cargo run -p tekton-cli -- validate fixtures/agentic-ai-ecommerce.yaml
 cargo run -p tekton-cli -- lint fixtures/agentic-ai-ecommerce.yaml
 cargo run -p tekton-cli -- render fixtures/agentic-ai-ecommerce.yaml -f standalone
-# → fixtures/agentic-ai-ecommerce-standalone.html — open it in any browser
+# → fixtures/agentic-ai-ecommerce-standalone.html; open it in any browser
 ```
 
 **Desktop installers** (AppImage / rpm / Windows exe) ship with each release.
@@ -50,7 +50,7 @@ cargo run -p tekton-cli -- render fixtures/agentic-ai-ecommerce.yaml -f standalo
 
 | Surface | What you use it for | Where it lives |
 |---|---|---|
-| **Visual editor** | Authoring, layout, theming — the pushed-panel studio | `npm run dev`, or the desktop installers |
+| **Visual editor** | Authoring, layout, and theming in the pushed-panel studio | `npm run dev`, or the desktop installers |
 | **YAML document** | Headless authoring, versioning, review | `templates/starter.yaml` is the commented starter: **[docs/AUTHORING.md](docs/AUTHORING.md)** |
 | **`tekton` CLI** | CI gates, scripted pipeline, batch rendering | Validate → lint → render; **[docs/CLI.md](docs/CLI.md)** |
 
@@ -63,10 +63,10 @@ meta:
   intro: >-
     Frame the service, the scope, and the moment you are designing for.
 
-stages:                                  # the columns — ordered
+stages:                                  # the columns, ordered
   - { id: discover, name: Discover, blurb: "How the need appears" }
 
-lanes:                                   # the rows — one card per stage, in order
+lanes:                                   # the rows: one card per stage, in order
   - id: agents
     kind: agents                         # customer | frontstage | agents | backstage |
                                          # systems | data | governance | outcome
@@ -74,43 +74,43 @@ lanes:                                   # the rows — one card per stage, in o
     divider: "— Line of interaction —"
     cards: [...]                         # exactly one card per stage
 
-note:                                    # strongly encouraged — evidence honesty
+note:                                    # strongly encouraged: evidence honesty
   label: "Scope and evidence:"
   body: >-
     What the blueprint assumes; what is measured versus intended.
 ```
 
-Themes may be omitted entirely (you get the default palette — still linted), tuned token-by-token in the editor's Theme panel, or swapped with one-click presets.
+Themes may be omitted entirely (you get the default palette, still linted), tuned token-by-token in the editor's Theme panel, or swapped with one-click presets.
 
 ## Documentation
 
 | Document | Contents |
 |---|---|
-| [**docs/QUICK_START.md**](docs/QUICK_START.md) | The short path: boot the studio, shape stages and lanes, fill card slots, preview, export — the first blueprint in ten minutes |
-| [**docs/AUTHORING.md**](docs/AUTHORING.md) | The complete YAML authoring format — every field, the lane kinds, the theme token inventory, the engine's structural rules |
-| [**docs/EDITOR.md**](docs/EDITOR.md) | The studio user guide — document lifecycle, panels, theme editor, contrast-lint workflows, canvas controls |
-| [**docs/CLI.md**](docs/CLI.md) | The `tekton` CLI — commands, flags, output naming, exit behavior, container usage |
+| [**docs/QUICK_START.md**](docs/QUICK_START.md) | The short path: boot the studio, shape stages and lanes, fill card slots, preview, and export your first blueprint in ten minutes |
+| [**docs/AUTHORING.md**](docs/AUTHORING.md) | The complete YAML authoring format: every field, the lane kinds, the theme token inventory, and the engine's structural rules |
+| [**docs/EDITOR.md**](docs/EDITOR.md) | The studio user guide: document lifecycle, panels, theme editor, contrast-lint workflows, and canvas controls |
+| [**docs/CLI.md**](docs/CLI.md) | The `tekton` CLI: commands, flags, output naming, exit behavior, and container usage |
 | [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | The five-layer architecture, the pure-engine contract, and how editor/CLI/desktop all ride the same engine |
-| [**docs/DESKTOP_RELEASES.md**](docs/DESKTOP_RELEASES.md) | Building the Windows exe from Linux — the frontend-embedding rule and the verify gate |
+| [**docs/DESKTOP_RELEASES.md**](docs/DESKTOP_RELEASES.md) | Building the Windows exe from Linux: the frontend-embedding rule and the verify gate |
 | [**CONTRIBUTING.md**](CONTRIBUTING.md) | Dev setup, QA gates, conventions |
 | [**CHANGELOG.md**](CHANGELOG.md) | Release history |
 
 ## Getting it
 
-The releases: the staged, checksummed set in [`releases/`](releases/README.md) — the Windows exe, the Fedora rpm, the container usage, and `SHA256SUMS` to verify any download — with the portable AppImage + the load-anywhere container archive attached to the [GitHub Release page](https://github.com/PIMOSLLC/Tekton/releases) per tag.
+Downloads live in the staged, checksummed set under [`releases/`](releases/README.md): the Windows exe, the Fedora rpm, the container usage, and `SHA256SUMS` to verify any download. The portable AppImage and the load-anywhere container archive attach to the [GitHub Release page](https://github.com/PIMOSLLC/Tekton/releases) per tag.
 
 ## Accessibility
 
-Tekton exists because the accessible artifact is the artifact: exported blueprints are keyboard-complete (focusable cards, `aria-expanded`/`aria-controls` drawer wiring, live-region announcements), honor `prefers-reduced-motion`, and print correctly. The engine's WCAG 2.2 contrast linter (relative-luminance per the spec, large-text thresholds per SC 1.4.3) runs at authoring time and refuses to render an inaccessible palette — see [docs/AUTHORING.md](docs/AUTHORING.md) and the lint terminal in [docs/EDITOR.md](docs/EDITOR.md).
+Tekton exists because the accessible artifact is the artifact: exported blueprints are keyboard-complete (focusable cards, `aria-expanded`/`aria-controls` drawer wiring, live-region announcements), honor `prefers-reduced-motion`, and print correctly. The engine's WCAG 2.2 contrast linter (relative-luminance per the spec, large-text thresholds per SC 1.4.3) runs at authoring time and refuses to render an inaccessible palette. See [docs/AUTHORING.md](docs/AUTHORING.md) and the lint terminal in [docs/EDITOR.md](docs/EDITOR.md).
 
 ## Contributing and security
 
-Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md); the QA gate is **typecheck → test** (plus `cargo test` for the engine). Security concerns: [SECURITY.md](SECURITY.md). This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
+Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md). The QA gate is **typecheck → test** (plus `cargo test` for the engine). Security concerns: [SECURITY.md](SECURITY.md). This project follows the [Contributor Covenant](CODE_OF_CONDUCT.md).
 
 ## Authorship
 
-Phoenix Tekton was created by **Dr. Delminquoe L Cunningham** — UX/UI Architect
-& Technical Lead Developer of Phoenix Inceptions Media LLC — with the
+Phoenix Tekton was created by **Dr. Delminquoe L Cunningham**, UX/UI Architect
+& Technical Lead Developer of Phoenix Inceptions Media LLC, with the
 assistance of **Sophia™**, Phoenix Inceptions Media's trademarked internal
 LLM assistant.
 
@@ -120,6 +120,6 @@ LLM assistant.
 
 Released as open source under **[MIT OR Apache-2.0](LICENSE)**.
 
-> The PIN-era note: phoenix-Tekton will eventually ship as a module of the Phoenix Insight Nexus product family — the licensing of that integrated edition will be reviewed when the integration begins. This repository's code remains dual MIT OR Apache-2.0 until then.
+> The PIN-era note: phoenix-Tekton will eventually ship as a module of the Phoenix Insight Nexus product family, and the licensing of that integrated edition will be reviewed when the integration begins. This repository's code remains dual MIT OR Apache-2.0 until then.
 
 Copyright © 2026 Phoenix Inceptions Media LLC.

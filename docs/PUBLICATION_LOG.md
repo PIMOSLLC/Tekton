@@ -1,19 +1,19 @@
-# Publication log — the running record of what moved where
+# Publication log: the running record of what moved where
 
 Owner direction (2026-10-13): every change belonging to a release is documented,
 and this log tracks everything that moves to either remote. The split mirror:
 
-- **The internal Gitea origin** — the source of truth. Every commit, every
+- **The internal Gitea origin**, the source of truth. Every commit, every
   branch, WIP included, lives there.
-- **The public GitHub mirror** (`PIMOSLLC/Tekton`) — carries `main` only:
+- **The public GitHub mirror** (`PIMOSLLC/Tekton`), which carries `main` only:
   always the current, scrubbed, QA'd state, pushed exclusively through
   `scripts/publish-public.sh` (content gates + the full battery +
-  fast-forward-only pushes — public history is append-only).
+  fast-forward-only pushes; public history is append-only).
 
-Entries are listed newest first and appended over time — never rewritten.
+Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
-## 2026-10-15 — the v0.3.0 release pass (the authored handoff + the naming contract + the calm footer)
+## 2026-10-15: the v0.3.0 release pass (the authored handoff + the naming contract + the calm footer)
 
 - `scripts/release.sh 0.3.0` completed green end-to-end (exit 0): preflight
   (the four surfaces agree on 0.3.0) → the full QA battery (engine tests,
@@ -27,7 +27,7 @@ This log publishes with the repository, so entries stay host-neutral.
 - The pass is a MINOR-MAJOR (0.3.0) on the owner's direction: the document
   format gains the optional card `handoff` field (the accountability line
   authored per card in the Card Inspector; the artifact's generated
-  template stays the fallback) — older builds refuse a handoff document.
+  template stays the fallback); older builds refuse a handoff document.
   Batched: the status footer's stacking contract (no mid-separator jumble;
   leading CSS rails) and the naming contract (the name chip follows the
   live title; Save As… the deliberate copy; the rename door). The artifact
@@ -39,7 +39,7 @@ This log publishes with the repository, so entries stay host-neutral.
   (or point readers at the archive policy), and sync the public `main`
   mirror via `scripts/publish-public.sh` when ready.
 
-## 2026-10-15 — the v0.2.0 release pass (deterministic zoom archived in, card inspector card-only)
+## 2026-10-15: the v0.2.0 release pass (deterministic zoom archived in, card inspector card-only)
 
 - `scripts/release.sh 0.2.0` completed green end-to-end (exit 0): preflight
   (the four surfaces agree on 0.2.0) → the full QA battery (engine tests,
@@ -50,45 +50,45 @@ This log publishes with the repository, so entries stay host-neutral.
   archive (`phoenix-tekton_0.2.0_oci.tar`) saved → `SHA256SUMS` +
   `RELEASES.txt` regenerated → the tag `v0.2.0` anchored on both remotes.
 - The release carries (scope: the owner tested the zoom live on dev before
-  the pass): the deterministic wheel zoom — one deliberate ×1.07 cursor-
+  the pass): the deterministic wheel zoom, one deliberate ×1.07 cursor-
   anchored step per ~100px of accumulated scroll (the library's delta-
   coupled wheel channel sent one flick to the zoom ceiling), the zoom
   family aligned (buttons ±0.15 / double-click ±0.2), the live % readout
   on per-frame callbacks; the Card Inspector made card-only (the lane
-  interpretation field left the drawer — its home is the Architect's lane
+  interpretation field left the drawer; its home is the Architect's lane
   editor); the quick start guide (`docs/QUICK_START.md`); the
-  "Cards — born from slots" documentation set.
+  "Cards: born from slots" documentation set.
 - The archive doctrine's first live pass: the 0.1.1 staged set (exe,
   AppImage, rpm, OCI archive) moved mechanically into `releases/archive/`
-  by `release.sh`'s retire step — and the 0.1.0 AppImage reconstruction
+  by `release.sh`'s retire step, and the 0.1.0 AppImage reconstruction
   ("_0.1.0_rebuilt_") completed the archive (built from the tree of
   `df8cbab` in a worktree, moved immediately; the earlier attempt's copy
-  died to the bundler's per-run dir wipe — noted as a build-host lesson).
+  died to the bundler's per-run dir wipe; noted as a build-host lesson).
 - Owner steps outstanding (no `gh` on this host): draft the GitHub Release
   for tag `v0.1.1`/`v0.2.0` pages attaching the exe/AppImage/OCI artifacts;
   the mirror (`main`) syncs via `scripts/publish-public.sh` when the owner
   chooses.
 
-## 2026-10-15 — the archive doctrine: retired binaries are kept, not deleted
+## 2026-10-15: the archive doctrine (retired binaries are kept, not deleted)
 
 - `releases/archive/` now exists as the local-only home for every superseded
-  staged set (owner direction: old executables are RESOURCES — always
+  staged set (owner direction: old executables are RESOURCES, always
   archived, never just renamed or deleted; a new pass moves the previous
   set mechanically via `release.sh`'s retirement step, and the folder stays
-  out of both remotes — gitignored for now).
+  out of both remotes; gitignored for now).
 - The 0.1.0 set, retired at today's pass without an archive, was recovered
   back into it: the exe (`8a11e703…`) and rpm (`47250697…`) byte-exact from
   git history, the container archive re-saved from the surviving
   `phoenix-tekton:0.1.0` image; the 0.1.0 AppImage could not be preserved
   (deleted ahead of the policy; the per-pass build path overwrites its
-  ancestors) — the retrieval playbook and this gap carry an owner-visible
+  ancestors); the retrieval playbook and this gap carry an owner-visible
   note in `releases/README.md`.
 
-## 2026-10-15 — the v0.1.1 release pass (the packaged preview fix)
+## 2026-10-15: the v0.1.1 release pass (the packaged preview fix)
 
 - `scripts/release.sh 0.1.1` completed green end-to-end (exit 0): preflight
-  (the four surfaces — Cargo.toml, src-tauri/Cargo.toml, tauri.conf.json,
-  package.json — agree on 0.1.1) → the full QA battery (engine tests, editor
+  (Cargo.toml, src-tauri/Cargo.toml, tauri.conf.json, package.json all
+  agree on 0.1.1) → the full QA battery (engine tests, editor
   typecheck + 144 editor specs) → the Windows exe rebuilt from the current
   tree, staged, and re-gated (`releases/phoenix-tekton_0.1.1_x64.exe`) →
   the runtime container tagged `0.1.1` + `latest` with CLI and editor smokes
@@ -97,7 +97,7 @@ This log publishes with the repository, so entries stay host-neutral.
   regenerated → the tag `v0.1.1` anchored on both remotes.
 - The fix the release carries (scope branch `fix/exe-preview-csp-protocol`,
   merged to `public-ready`): the packaged preview is interactive again on
-  exe · appimage · rpm — an srcdoc iframe inherited the production CSP and
+  exe · appimage · rpm; an srcdoc iframe inherited the production CSP and
   the artifact's per-document interaction script can never match a fixed
   hash list, so v0.1.0's packaged preview rendered dead-static (the owner
   caught it: the Focus layer dropdown did nothing; dev, being CSP-free,
@@ -109,34 +109,34 @@ This log publishes with the repository, so entries stay host-neutral.
   CHANGELOG `0.1.1`).
 - The 0.1.1 native Linux bundles staged: the rpm
   (`phoenix-tekton-0.1.1-1.x86_64.rpm`, ~2.4 MB) and the AppImage
-  (`phoenix-tekton_0.1.1_amd64.AppImage`, ~108 MB — rides the GitHub
+  (`phoenix-tekton_0.1.1_amd64.AppImage`, ~108 MB, rides the GitHub
   Release page); the 0.1.0 staged set retired.
 - Owner steps outstanding (no `gh` on this host): draft the GitHub Release
   for tag `v0.1.1` attaching the exe, AppImage, and OCI archive; the mirror
   (`main`) syncs via `scripts/publish-public.sh` when the owner chooses.
 
-## 2026-10-13 — the release folder ships in-repo
+## 2026-10-13: the release folder ships in-repo
 
 - `releases/` now publishes its small set through the gate: the verify-gated
   exe, the rpm, `SHA256SUMS`, and the `RELEASES.txt` running narrative, with
   `releases/README.md` documenting the whole distribution (verification, the
-  container load-and-run, the build paths). The two big binaries — the
-  AppImage (113 MB) and the OCI container archive (93 MB) — ride the GitHub
+  container load-and-run, the build paths). The two big binaries, the
+  AppImage (113 MB) and the OCI container archive (93 MB), ride the GitHub
   Release page per tag: GitHub's git-blob hard limit is 100 MB, and the
   release page is the versioned, checksum-pointed home for exactly that
   weight. The main README gained the Getting-it door.
 
-## 2026-10-13 — the full distribution set: the Linux bundles + the container archive
+## 2026-10-13: the full distribution set (the Linux bundles + the container archive)
 
 - The staged distribution completed: the AppImage (113 MB) and the rpm rebuilt
   natively with the print fix (the Oct-12 pair retired), the container's
-  release-page archive saved (`phoenix-tekton_0.1.0_oci.tar` — OCI archive,
-  loads with podman/docker) and hashed beside the exe in `SHA256SUMS`; the
+  release-page archive saved (`phoenix-tekton_0.1.0_oci.tar`, an OCI archive
+  that loads with podman/docker) and hashed beside the exe in `SHA256SUMS`; the
   `RELEASES.txt` running narrative carried the pass row via `release.sh`.
 - Incidents worth remembering: a box-wide `podman image prune -a` retired the
-  freshly-tagged release images (unreferenced = gone) — the release-page
+  freshly-tagged release images (unreferenced = gone); the release-page
   archive became the durable artifact so box-local tags are only a
-  convenience; and `release.sh` learned tag immutability — a pass past an
+  convenience; and `release.sh` learned tag immutability: a pass past an
   existing tag reports the gap instead of re-anchoring a published tag
   (v0.1.0 stays anchored where it was cut; this pass's tooling deltas ship in
   the next version).
@@ -144,10 +144,10 @@ This log publishes with the repository, so entries stay host-neutral.
   verify-gated exe, the fresh AppImage + rpm, the container archive, and the
   checksum manifest.
 
-## 2026-10-13 — authorship documentation + the version policy
+## 2026-10-13: authorship documentation + the version policy
 
 - The README gained the Authorship section (Dr. Delminquoe L Cunningham,
-  UX/UI Architect & Technical Lead Developer, with Sophia™ — PIM's
+  UX/UI Architect & Technical Lead Developer, with Sophia™, PIM's
   trademarked internal LLM assistant) and the H1 carries the standardized
   Phoenix Tekton brand; the agent guide's protected attribution block gained
   the AI-assistant author line.
@@ -156,7 +156,7 @@ This log publishes with the repository, so entries stay host-neutral.
   CHANGELOG now carries the `[Unreleased]` section from the v0.1.0 tag
   forward.
 
-## 2026-10-13 — the v0.1.0 release pass
+## 2026-10-13: the v0.1.0 release pass
 
 - `scripts/release.sh 0.1.0` completed green end-to-end (exit 0): preflight
   (coherent versions across the four surfaces) → the full QA battery (engine
@@ -166,14 +166,14 @@ This log publishes with the repository, so entries stay host-neutral.
   the devtool door image rebuilt → `SHA256SUMS` regenerated → the tag
   `v0.1.0` anchored on both remotes.
 - Fixes the release carries: the engine's print background rule (the artifact
-  prints as it reads — a golden test guards it), the container build repair
+  prints as it reads; a golden test guards it), the container build repair
   (the Tauri shell crate joining the workspace broke the toolchain stage's
   manifest load), the publish gate's self-match proof, and the
   builder-path remap that keeps internal home paths out of shipped binaries.
 - The staged manifest narrative (`releases/RELEASES.txt`) gained its dated
   row; `scripts/release.sh` now regenerates both manifest files every pass.
 
-## 2026-10-12 — the public cut and the split mirror
+## 2026-10-12: the public cut and the split mirror
 
 - The GitHub repository was cut to public; honoring the standing rule, the
   CMS fragment export was retired end-to-end (engine, CLI, editor toolbar,
@@ -181,8 +181,8 @@ This log publishes with the repository, so entries stay host-neutral.
 - The agent guide (`AGENTS.md`) went public-safe: the protected attribution
   stays verbatim; internal infrastructure moved to the PIMOS umbrella doc.
   The `dev-server.sh` host checks went host-agnostic.
-- `scripts/publish-public.sh` landed — the full battery + content gates +
-  fast-forward-only push — and proved itself twice the same morning: it
+- `scripts/publish-public.sh` landed (the full battery + content gates +
+  a fast-forward-only push) and proved itself twice the same morning: it
   refused a retired-export string nested inside the shipped assets, then the
   builder-home paths inside the rebuilt wasm.
 - The split-mirror policy locked (owner direction): Gitea stays `origin` and
@@ -192,13 +192,13 @@ This log publishes with the repository, so entries stay host-neutral.
   outbound key and the Gitea key (its pinned binding untouched); the prior
   key pair preserved as backups. GitHub + Gitea verified in both directions.
 
-## 2026-10-12 — brand + editor polish (pre-public)
+## 2026-10-12: brand + editor polish (pre-public)
 
 - The application name standardized to "Phoenix Tekton" everywhere: the tab
   title, the Tauri window title + productName, the header wordmark, the
   welcome heading, the CLI about text, and the crate/npm descriptions.
 - Latent repo defect fixed: `index.html` (the Vite entry point) had never
-  been tracked — the `/*.html` artifact-zone rule was silently excluding it;
+  been tracked; the `/*.html` artifact-zone rule was silently excluding it;
   it now ships with an explicit un-ignore.
 - The row-card delete controls: the × became the trashcan (with matching
   hover tooltips); the output-format toggle became a fixed announcement chip.
