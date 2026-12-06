@@ -13,7 +13,7 @@ A service blueprint in Tekton is a grid: **stages** are the columns (the flow of
 - **Pure Rust engine** (`crates/blueprint-core`): document model, structural validation, WCAG 2.2 contrast linting, dual-format rendering; no I/O, no async runtime, and it compiles to `wasm32-unknown-unknown` (the same engine runs in the browser editor as wasm and on the CLI natively).
 - **Accessibility is a gate, not a feature**: the engine lints every palette *before* rendering, so an inaccessible theme refuses to ship. 31 contrast pairs (card text and stage tags against every lane tint) get AA/AAA verdicts; a failing tint carries an engine-computed replacement suggestion.
 - **Headless-first authoring**: the YAML document is the blueprint; the editor, the CLI, and the engine all read the same artifact. A blueprint can be written entirely by hand or scripted, with no GUI required.
-- **Self-contained exports**: one HTML file, zero external requests, print-ready, keyboard-complete, `prefers-reduced-motion` aware.
+- **Self-contained exports**: one HTML file, zero external requests, print-ready, keyboard-complete, `prefers-reduced-motion` aware; the CLI exports HTML, **PDF** (headless print), and **JSON** alongside the YAML the studio authorships.
 - **Three tiers of theme**: the light default, a dark studio preset, and two AAA high-contrast presets (7:1 on normal text), all audited by dedicated engine tests.
 
 ![The Tekton studio](design/mockups/tekton-default.svg)

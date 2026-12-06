@@ -112,9 +112,67 @@ fn lint_json_is_machine_readable() {
 
 #[test]
 fn unknown_format_is_an_error() {
-    let (ok, log) = run(&["render", fixture(), "-f", "pdf"]);
+    let (ok, log) = run(&["render", fixture(), "-f", "docx"]);
     assert!(!ok);
     assert!(log.contains("unknown format"));
+    assert!(log.contains("standalone, pdf, or json"));
+}
+
+#[test]
+fn render_json_is_the_structured_document() {
+    let out = temp("document.json");
+    let (ok, log) = run(&[
+        "render",
+        fixture(),
+        "-f",
+        "json",
+        "-o",
+        out.to_str().unwrap(),
+    ]);
+    assert!(ok, "{log}");
+    // The structured layer round-trips: parseable pure JSON, document-shaped.
+    let parsed: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&out).unwrap()).expect("pure JSON");
+    assert!(parsed["meta"]["title"].as_str().is_some());
+    assert_eq!(parsed["stages"].as_array().unwrap().len(), 5);
+    assert!(std::fs::read_to_string(&out).unwrap().contains("\"lanes\""));
+}
+
+#[test]
+fn render_pdf_prints_the_standalone_page() {
+    // Engine-conditional: the assertion is the shipped artifact's print pass.
+    // Without a browser (a bare CI runner), the CLI's guidance is the contract.
+    let out = temp("standalone.pdf");
+    let (ok, log) = run(&[
+        "render",
+        fixture(),
+        "-o",
+        out.to_str().unwrap(),
+        "-f",
+        "pdf",
+    ]);
+    if log.contains("no headless print engine found") {
+        eprintln!("skipping: no print engine on this runner");
+        return;
+    }
+    assert!(ok, "{log}");
+    let pdf = std::fs::read(&out).unwrap();
+    assert!(pdf.starts_with(b"%PDF"), "a real PDF header");
+    assert!(pdf.len() > 1_000, "an empty print pass is a defect");
+}
+
+#[test]
+fn render_pdf_missing_engine_names_the_route() {
+    // Pin the guidance contract: with no engine reachable, the error names
+    // both the fix (env/chromium) and the no-build fallback.
+    let (ok, log) = run(&["render", fixture(), "-f", "pdf"]);
+    if ok {
+        eprintln!("skipping: a print engine is present, so the missing-engine path is unreachable");
+        return;
+    }
+    assert!(log.contains("no headless print engine found"));
+    assert!(log.contains("TEKTON_PDF_BROWSER"));
+    assert!(log.contains("print to PDF from any browser"));
 }
 
 #[test]

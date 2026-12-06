@@ -15,17 +15,18 @@ works from the repo root.
 
 ### `tekton render <input>`
 
-Renders a blueprint document to **self-contained HTML**: a real interactive
-artifact with focusable cards, `aria-expanded`/`aria-controls` detail drawer,
-keyboard-complete, print-ready, `prefers-reduced-motion` aware, zero external
-requests.
+Renders a blueprint document along one of three output axes:
+
+| `--format` | Output | Naming (default, next to the input) |
+|---|---|---|
+| `standalone` | **Self-contained interactive HTML**: a real artifact with focusable cards, `aria-expanded`/`aria-controls` detail drawer, keyboard-complete, print-ready, `prefers-reduced-motion` aware, zero external requests | `<stem>-standalone.html` |
+| `pdf` | **The print edition of the artifact**: the same standalone page printed through a headless Chromium-family engine with the page's print stylesheet | `<stem>-standalone.pdf` |
+| `json` | **The structured document layer**: the validated document as readable JSON, round-tripping straight back into the studio and the engine | `<stem>-document.json` |
 
 | Flag | Short | Default | Meaning |
 |---|---|---|---|
-| `--output <path>` | `-o` | `<stem>-standalone.html` next to the input | write target |
-| `--format <fmt>` | `-f` | `standalone` | the page format (see below) |
-
-Output naming defaults to `<input-stem>-<format>.html`.
+| `--output <path>` | `-o` | as above | write target |
+| `--format <fmt>` | `-f` | `standalone` | the output axis (see the table) |
 
 **The render path is a gate, not a formatter**. Before writing anything it
 runs the full engine pipeline:
@@ -36,7 +37,16 @@ runs the full engine pipeline:
    each failing pair prints `element: fg on bg = ratio:1` plus the
    engine-computed suggested replacement color when one exists
 
-Inaccessible blueprints cannot ship accidentally.
+Inaccessible blueprints cannot ship accidentally. (`json` applies the
+structural gate; the structured layer is the document itself.)
+
+**The PDF axis needs a headless print engine**: `tekton` looks for
+`chromium` / `chromium-browser` / `google-chrome-stable` in PATH, or honors
+`TEKTON_PDF_BROWSER` set to any Chromium-family binary (or a wrapper script
+that calls one, for example a `podman run` invocation). The runtime
+container image ships Chromium, so `render -f pdf` works there out of the
+box. No engine on the host? The error says it: render `-f standalone` and
+print to PDF from any browser.
 
 ### `tekton lint <input> [--json]`
 

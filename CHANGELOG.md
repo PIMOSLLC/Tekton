@@ -13,6 +13,26 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
+### Editor: the four-format export axis (engine plus CLI)
+
+- The CLI's `render` gains the full export contract: the interactive HTML
+  artifact (`-f standalone`), **the print edition** (`-f pdf`, the standalone
+  page printed through a headless Chromium-family engine; discovered via
+  PATH or `TEKTON_PDF_BROWSER`, the runtime container image ships Chromium,
+  and a missing engine names both routes in its error), and **the structured
+  JSON layer** (`-f json`, the validated document as readable JSON that
+  round-trips into the studio). The WCAG gate applies per format exactly as
+  the studio's export does; the pure engine is untouched: pdf print is CLI
+  orchestration over the standalone page.
+- The runtime container image gains Chromium so `render -f pdf` works for
+  Docker and Podman users out of the box, and the release pass gains a
+  fourth container smoke: print the shipped fixture to PDF and refuse a
+  zero-byte output.
+- The walkthrough export guide opens with the four-exports table (HTML, the
+  YAML document, JSON, and the PDF print edition) so beginners see the
+  whole format contract on one screen; CLI.md and CONTAINERS.md document
+  the flags and the container one-liners.
+
 ## [0.4.1] - 2026-12-07
 
 The centering patch: the canvas zoom cluster re-centers on the canvas you
