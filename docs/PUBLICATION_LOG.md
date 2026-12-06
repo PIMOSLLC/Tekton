@@ -47,9 +47,13 @@ This log publishes with the repository, so entries stay host-neutral.
   artifact of either abort reached a remote.
 - Owner steps outstanding (no gh auth on this host yet): the v0.4.0 GitHub
   Release page attaching the exe/AppImage/OCI set (with the Docker +
-  Podman load/run notes from CONTAINERS.md), the v0.1.1/v0.2.0/v0.3.0 page
-  backfills, and the public `main` mirror sync via
-  `scripts/publish-public.sh`.
+  Podman load/run notes from CONTAINERS.md), and the v0.1.1/v0.2.0/v0.3.0
+  page backfills. The phase branch pushed to origin
+  (`af9ab3d..1eddbe0`), and the public `main` mirror synced the same tip:
+  `scripts/publish-public.sh` green end-to-end (content gates, engine +
+  editor batteries, fast-forward `df8cbab..1eddbe0` on
+  github.com/PIMOSLLC/Tekton). The public walkthrough and CONTAINERS guides
+  ship with this push.
 
 ## 2026-10-15: the v0.3.0 release pass (the authored handoff + the naming contract + the calm footer)
 
