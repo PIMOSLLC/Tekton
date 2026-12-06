@@ -11,6 +11,17 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+Nothing queued yet.
+
+## [0.4.0] - 2026-12-07
+
+The walkthrough pass: four beginner-first guides with screenshots from the
+running studio, the Docker + Podman container guide, and the editor's load
+door for outside-worked files riding along as the user-visible arc. The docs
+went release-neutral and the README carries the real clone URL; the release
+set grows the Docker and Podman run directions that load the archive from
+either engine.
+
 ### Editor: the load door for outside-worked files
 
 - Loading a blueprint written outside the app gets always-visible doors:
