@@ -64,8 +64,9 @@ export function StudioNav(props: StudioNavProps) {
       style={{ width }}
       aria-label="Studio navigation"
     >
-      {/* Icon anchor — THE mark on its paper tile (wordmark = AppHeader's job).
-          Constant px-2: the tile's x is numerically identical in both states. */}
+      {/* Icon anchor — THE mark on its theme tile (wordmark = AppHeader's job).
+          Constant px-2: the tile's x is numerically identical in both states.
+          The tile + ink ride the theme (tk-mark-tile / the mark tokens). */}
       <div className="flex items-center shrink-0 px-2 pb-2 justify-start">
         <button
           type="button"
@@ -73,11 +74,8 @@ export function StudioNav(props: StudioNavProps) {
           aria-label={expanded ? 'Collapse navigation' : 'Expand navigation'}
           aria-expanded={expanded}
           title={expanded ? 'Collapse navigation' : 'Expand navigation'}
-          className="w-10 h-10 flex items-center justify-center rounded-lg bg-white shadow-sm hover:shadow-md hover:brightness-105 transition-all duration-300 ease-out motion-reduce:transition-none"
+          className="tk-mark-tile w-10 h-10 flex items-center justify-center rounded-lg shadow-sm hover:shadow-md hover:brightness-105 transition-all duration-300 ease-out motion-reduce:transition-none"
         >
-          {/* The mark is a component (var()-inked): its colors track the
-              theme tokens --color-tekton-mark-*; the fallbacks keep the
-              brand values even in a theme that remaps nothing. */}
           <TektonMark className="w-7 h-7" />
         </button>
       </div>

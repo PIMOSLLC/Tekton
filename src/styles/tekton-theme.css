@@ -9,12 +9,36 @@
  * HTML is untouched by this file.
  */
 
-/* The Tekton mark (the nav logo tile): theme-aware ink. The asset carries
-   var() fallbacks with the original brand values, so a theme that overrides
-   these two custom properties restyles the mark without touching the file. */
-:root {
+/* The Tekton mark (the nav logo tile): theme-aware ink + paper. The asset
+   carries var() fallbacks with the original brand values, so a theme that
+   overrides these custom properties restyles the tile without touching the
+   file. The dark theme flips the tile to the shell surface; the light keeps
+   the white paper. */
+:root,
+[data-phoenix-theme='tekton-light'],
+.phoenix-tekton-light {
+  --color-tekton-mark-paper: #ffffff;  /* the tile */
   --color-tekton-mark-ink: #1b3954;    /* the sheet lines */
   --color-tekton-mark-accent: #16ade1; /* the detail strokes */
+}
+
+[data-phoenix-theme='tekton-dark'],
+.phoenix-tekton-dark {
+  --color-tekton-mark-paper: var(--color-tekton-dark-surface, #1f2937);
+  --color-tekton-mark-ink: #e5e7eb;    /* gray-200 sheet lines */
+  --color-tekton-mark-accent: #60a5fa; /* blue-400 detail strokes */
+}
+
+/* The mark component's ink classes (src/TektonMark.tsx) */
+.tk-mark-ink { fill: var(--color-tekton-mark-ink); }
+.tk-mark-accent { fill: var(--color-tekton-mark-accent); }
+.tk-mark { display: block; }
+.tk-mark-tile {
+  background: var(--color-tekton-mark-paper, #ffffff);
+  border: 1px solid var(--color-tekton-mark-tile-border, transparent);
+}
+[data-phoenix-theme='tekton-dark'] .tk-mark-tile {
+  --color-tekton-mark-tile-border: #374151; /* the dark tile reads its edge */
 }
 
 /* The mark component's ink classes (src/TektonMark.tsx) */
