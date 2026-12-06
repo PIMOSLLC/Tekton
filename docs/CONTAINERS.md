@@ -36,22 +36,22 @@ This is the door for "just let me try it". You need two files from the
 [GitHub Release page](https://github.com/PIMOSLLC/Tekton/releases) (or the
 staged set in [`releases/README.md`](../releases/README.md)): the
 `phoenix-tekton_<release>_oci.tar` image archive and `SHA256SUMS`. The file
-name carries the release number; the example uses `0.4.0`, and the current
+name carries the release number; the example uses `0.4.1`, and the current
 name is always on the release page.
 
 **Verify, then load** (from the folder holding both files):
 
 ```sh
 sha256sum -c SHA256SUMS
-podman load -i phoenix-tekton_0.4.0_oci.tar
-# Docker users: docker load -i phoenix-tekton_0.4.0_oci.tar
+podman load -i phoenix-tekton_0.4.1_oci.tar
+# Docker users: docker load -i phoenix-tekton_0.4.1_oci.tar
 ```
 
 **Run the studio:**
 
 ```sh
-podman run -d -p 6041:6041 --name tekton phoenix-tekton:0.4.0
-# Docker users: docker run -d -p 6041:6041 --name tekton phoenix-tekton:0.4.0
+podman run -d -p 6041:6041 --name tekton phoenix-tekton:0.4.1
+# Docker users: docker run -d -p 6041:6041 --name tekton phoenix-tekton:0.4.1
 #   → open http://localhost:6041
 ```
 
@@ -93,9 +93,9 @@ it.
 
 ```sh
 mkdir -p tekton-run && cp my-blueprint.yaml tekton-run/
-podman run --rm -v ./tekton-run:/out:Z phoenix-tekton:0.4.0 \
+podman run --rm -v ./tekton-run:/out:Z phoenix-tekton:0.4.1 \
   tekton render /out/my-blueprint.yaml -f standalone
-# Docker users: docker run --rm -v ./tekton-run:/out phoenix-tekton:0.4.0 \
+# Docker users: docker run --rm -v ./tekton-run:/out phoenix-tekton:0.4.1 \
 #   tekton render /out/my-blueprint.yaml -f standalone
 #   → tekton-run/my-blueprint-standalone.html
 ```

@@ -13,19 +13,17 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
-### Editor: the canvas tools center on the canvas you can see
+## [0.4.1] - 2026-12-07
 
-- The zoom cluster (out · % · in · fit · reset · grid) pins to the
-  bottom-center of the canvas band by design; a flexbox `min-width: auto`
-  leak let the transformed blueprint's natural width (`w-max`) dictate the
-  band's layout width, so the band outgrew the window and its true center
-  (where the tools pin) sat off-screen right: the tools, and the centered
-  blueprint alongside them, read as bottom-right on every ordinary window.
-  The fix (`min-w-0` on the two flex items in the workspace chain) returns
-  the band to the visible area and the tools to its center; verified live
-  (band = window minus the nav, tools center = band center). The
-  walkthrough screenshots were retaken so the guides carry the centered
-  cluster. The v0.4.0 tag is immutable, so the fix rides the next pass.
+The centering patch: the canvas zoom cluster re-centers on the canvas you
+can actually see. A flexbox `min-width: auto` leak let the transformed
+blueprint's natural width dictate the canvas band's layout width, so the
+band (and its true center, where the cluster pins) sat off-screen to the
+right; the tools read bottom-right on every ordinary window. `min-w-0` in
+the workspace chain returns the band to the visible window; verified live
+(band = window minus the nav, cluster center = band center). The four
+walkthrough screenshots were retaken so the guides carry the centered
+cluster.
 
 ## [0.4.0] - 2026-12-07
 
