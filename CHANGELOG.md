@@ -13,25 +13,32 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
-### Editor: the four-format export axis (engine plus CLI)
+## [0.5.0] - 2026-12-07
 
-- The CLI's `render` gains the full export contract: the interactive HTML
-  artifact (`-f standalone`), **the print edition** (`-f pdf`, the standalone
-  page printed through a headless Chromium-family engine; discovered via
-  PATH or `TEKTON_PDF_BROWSER`, the runtime container image ships Chromium,
-  and a missing engine names both routes in its error), and **the structured
-  JSON layer** (`-f json`, the validated document as readable JSON that
-  round-trips into the studio). The WCAG gate applies per format exactly as
-  the studio's export does; the pure engine is untouched: pdf print is CLI
-  orchestration over the standalone page.
-- The runtime container image gains Chromium so `render -f pdf` works for
-  Docker and Podman users out of the box, and the release pass gains a
-  fourth container smoke: print the shipped fixture to PDF and refuse a
-  zero-byte output.
-- The walkthrough export guide opens with the four-exports table (HTML, the
-  YAML document, JSON, and the PDF print edition) so beginners see the
-  whole format contract on one screen; CLI.md and CONTAINERS.md document
-  the flags and the container one-liners.
+The four-format export release: the CLI's render axis now produces the
+whole export contract (interactive HTML, the JSON structured layer, and the
+**PDF print edition**), with Chromium riding the runtime container so
+Docker and Podman users print out of the box. A minor: a new user-visible
+CLI capability arc.
+
+### CLI + containers: the four-format export axis
+
+- `tekton render -f pdf` prints the standalone page through a headless
+  Chromium-family engine: discovered via PATH
+  (`chromium` / `chromium-browser` / `google-chrome-stable`) or
+  `TEKTON_PDF_BROWSER` for any binary or wrapper; a missing engine prints
+  both routes (install/upstream, or `-f standalone` + print from any
+  browser) and exits 1. The pure engine is untouched: the print pass is
+  CLI orchestration over the same artifact the browser prints.
+- `tekton render -f json` writes the structured document layer
+  (`<stem>-document.json`), the machine payload that round-trips into the
+  studio and the engine, gated by structural validation.
+- The runtime container image ships Chromium, so `render -f pdf` works for
+  Docker and Podman users out of the box; the release pass gained a fourth
+  container smoke: print the shipped fixture to PDF and refuse a zero-byte
+  output.
+- The walkthrough export guide opens with the four-exports table; CLI.md
+  documents the axes, CONTAINERS.md the container one-liners.
 
 ## [0.4.1] - 2026-12-07
 

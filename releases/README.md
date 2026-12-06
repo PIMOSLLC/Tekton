@@ -6,26 +6,26 @@ verify-gated, and `SHA256SUMS` + `RELEASES.txt` regenerate mechanically with
 each pass; nothing here is hand-edited. The narrative of everything that has
 shipped lives in [`docs/PUBLICATION_LOG.md`](../docs/PUBLICATION_LOG.md).
 
-## The v0.4.1 distribution
+## The v0.5.0 distribution
 
 | File | What it is |
 |---|---|
-| `phoenix-tekton_0.4.1_x64.exe` | **The Windows desktop app** (x64): the verify-gated cross-compile with the frontend embedded; uses Windows 11's inbox WebView2 runtime; double-click to run |
-| `phoenix-tekton-0.4.1-1.x86_64.rpm` | **The Fedora Linux desktop app**: `sudo dnf install ./phoenix-tekton-0.4.1-1.x86_64.rpm` |
+| `phoenix-tekton_0.5.0_x64.exe` | **The Windows desktop app** (x64): the verify-gated cross-compile with the frontend embedded; uses Windows 11's inbox WebView2 runtime; double-click to run |
+| `phoenix-tekton-0.5.0-1.x86_64.rpm` | **The Fedora Linux desktop app**: `sudo dnf install ./phoenix-tekton-0.5.0-1.x86_64.rpm` |
 | `SHA256SUMS` | The checksum manifest (`sha256sum -c SHA256SUMS` from this folder) |
 | `RELEASES.txt` | The running narrative of every build pass (newest row first) |
 
 **The two big binary releases live on the [GitHub Release page](https://github.com/PIMOSLLC/Tekton/releases)** for this tag (GitHub's git-blob limit is 100 MB; both exceed or crowd it):
 
-- **`phoenix-tekton_0.4.1_amd64.AppImage`**, the portable Linux desktop app (~98 MB): `chmod +x` and run (FUSE2, or unpack with `--appimage-extract`)
-- **`phoenix-tekton_0.4.1_oci.tar`**, **the container archive** (OCI format): the service blueprint studio + the `tekton` CLI in one image, loadable in either engine:
+- **`phoenix-tekton_0.5.0_amd64.AppImage`**, the portable Linux desktop app (~98 MB): `chmod +x` and run (FUSE2, or unpack with `--appimage-extract`)
+- **`phoenix-tekton_0.5.0_oci.tar`**, **the container archive** (OCI format): the service blueprint studio + the `tekton` CLI in one image, loadable in either engine:
 
 ```sh
 sha256sum -c SHA256SUMS          # verify any download first
-podman load -i phoenix-tekton_0.4.1_oci.tar
-podman run -d -p 6041:6041 phoenix-tekton:0.4.1
+podman load -i phoenix-tekton_0.5.0_oci.tar
+podman run -d -p 6041:6041 phoenix-tekton:0.5.0
 #   → the studio: http://localhost:6041
-podman run --rm -v ./out:/out -v .:/fixtures:Z phoenix-tekton:0.4.1 \
+podman run --rm -v ./out:/out -v .:/fixtures:Z phoenix-tekton:0.5.0 \
   tekton render /fixtures/my-blueprint.yaml -f standalone
 #   → a self-contained interactive blueprint HTML in ./out
 ```
@@ -33,9 +33,9 @@ podman run --rm -v ./out:/out -v .:/fixtures:Z phoenix-tekton:0.4.1 \
 Docker mirrors of the same steps (the archive is engine-agnostic):
 
 ```sh
-docker load -i phoenix-tekton_0.4.1_oci.tar
-docker run -d -p 6041:6041 phoenix-tekton:0.4.1
-docker run --rm -v ./out:/out -v .:/fixtures phoenix-tekton:0.4.1 \
+docker load -i phoenix-tekton_0.5.0_oci.tar
+docker run -d -p 6041:6041 phoenix-tekton:0.5.0
+docker run --rm -v ./out:/out -v .:/fixtures phoenix-tekton:0.5.0 \
   tekton render /fixtures/my-blueprint.yaml -f standalone
 ```
 
@@ -59,6 +59,7 @@ run, the devtool build-environment door): [**docs/CONTAINERS.md**](../docs/CONTA
   | the 0.2.0 set (`_0.2.0_` files) | archived mechanically by the 0.3.0 pass (the deterministic-zoom exe) |
   | the 0.3.0 set (`_0.3.0_` files) | archived mechanically by the 0.4.0 pass (the walkthrough release) |
   | the 0.4.0 set (`_0.4.0_` files) | archived mechanically by the 0.4.1 pass (the centering patch) |
+  | the 0.4.1 set (`_0.4.1_` files) | archived mechanically by the 0.5.0 pass (the four-format export release) |
 
   Any archived exe re-verifies with the same gate:
   `npm run verify:win-exe releases/archive/phoenix-tekton_0.1.0_x64.exe`.
