@@ -13,6 +13,25 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the archive doctrine amendment (owner direction) — 1.2 GB retired
+
+- **The archive folder is retired.** Owner direction replaces 2026-10-15's
+  "retired binaries archive, never die": the next pass now DELETES the
+  superseded staged set outright. The 1.2 GB archive of six retired sets
+  (0.1.0 through 0.4.1: exes, rpms, AppImages, and the load-anywhere
+  container tars) left the box; the release folder holds only the live
+  staging set.
+- What carries the record forward: `docs/RELEASE_NOTES/` (each tagged
+  pass's GitHub page text), the shipped `SHA256SUMS` history (the repo's
+  committed rows record every byte that ever staged), and the tags
+  themselves. Any older artifact rebuilds verified from its tag
+  (`npm run desktop:win` + gate; `podman build`); the GitHub Release pages
+  for older tags ship notes-only.
+- The doctrine lives in `scripts/release.sh` (retire now removes), the
+  release README (the provenance table retired with the folder), the
+  .gitignore, and this log. The v0.5.0 staged set is untouched; its GitHub
+  page still attaches full artifacts per the staging policy.
+
 ## 2026-12-07: the v0.5.0 release pass (the four-format export release)
 
 - `scripts/release.sh 0.5.0` completed green end-to-end (exit 0): preflight

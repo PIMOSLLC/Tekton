@@ -42,27 +42,13 @@ docker run --rm -v ./out:/out -v .:/fixtures phoenix-tekton:0.5.0 \
 The complete container guide (build-from-source, compose, the CLI one-mount
 run, the devtool build-environment door): [**docs/CONTAINERS.md**](../docs/CONTAINERS.md).
 
-- **The archive**: `releases/archive/` (local-only, gitignored for now). Every
-  release pass moves its superseded predecessor here; retired binaries stay as
-  resources, they are never simply renamed or deleted (`scripts/release.sh`
-  does the move, tracked exe/rpm leave the repository index with it). The
-  archive folder does not ride the GitHub repository; the manifest excludes it
-  by construction. Provenance for the current contents:
-
-  | File | Origin |
-  |---|---|
-  | `phoenix-tekton_0.1.0_x64.exe` | recovered byte-exact from git history (`8a11e703…`, matches the shipped `SHA256SUMS`) |
-  | `phoenix-tekton-0.1.0-1.x86_64.rpm` | recovered byte-exact from git history (`47250697…`, matches the shipped `SHA256SUMS`) |
-  | `phoenix-tekton_0.1.0_oci.tar` | re-saved from the surviving `phoenix-tekton:0.1.0` image (same container; the tar bytes differ from the shipped archive) |
-  | `phoenix-tekton_0.1.0_rebuilt_amd64.AppImage` | reconstructed from the tree of `df8cbab` (the v0.1.0 tip); the shipped copy was deleted before this policy existed, so same code, not the same bytes |
-  | the 0.1.1 set (`_0.1.1_` files) | archived mechanically by the 0.2.0 pass, the doctrine's first live run (files verify against the 0.1.1 `SHA256SUMS` row) |
-  | the 0.2.0 set (`_0.2.0_` files) | archived mechanically by the 0.3.0 pass (the deterministic-zoom exe) |
-  | the 0.3.0 set (`_0.3.0_` files) | archived mechanically by the 0.4.0 pass (the walkthrough release) |
-  | the 0.4.0 set (`_0.4.0_` files) | archived mechanically by the 0.4.1 pass (the centering patch) |
-  | the 0.4.1 set (`_0.4.1_` files) | archived mechanically by the 0.5.0 pass (the four-format export release) |
-
-  Any archived exe re-verifies with the same gate:
-  `npm run verify:win-exe releases/archive/phoenix-tekton_0.1.0_x64.exe`.
+- **Retired sets are removed**: per owner direction (2026-12-07), the next
+  pass deletes a superseded staged set outright — the repo's shipped
+  `SHA256SUMS` rows and `docs/RELEASE_NOTES/` carry the record, and any
+  older artifact rebuilds verified from its tag
+  (`npm run desktop:win` + the gate; `podman build` for containers). The
+  GitHub Release pages for older tags therefore ship notes-only; current
+  artifacts attach from the live `releases/` staging folder.
 
 ## Building any of it yourself
 

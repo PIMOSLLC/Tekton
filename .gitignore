@@ -15,16 +15,14 @@ logs/
 !logs/README.md
 src-tauri/target/
 src-tauri/gen/
-# The release folder PUBLISHES its small set (exe/rpm/manifests/README) —
+# (The release folder PUBLISHES its small set (exe/rpm/manifests/README) —
 # the >100MB git-blob limit keeps the big binaries (AppImage, container tar)
-# on the GitHub Release page; nothing in releases/ is hand-edited.
+# on the GitHub Release page; nothing in releases/ is hand-edited.)
 /releases/*
 !/releases/SHA256SUMS
 !/releases/RELEASES.txt
 !/releases/README.md
 !/releases/*.exe
 !/releases/*.rpm
-# The archive: retired release binaries stay ON THIS BOX as resources (owner
-# direction 2026-10-15) — release.sh moves superseded artifacts here and
-# never deletes them; the folder stays local (no remote push, for now).
-/releases/archive/
+# The archive doctrine is retired (owner direction 2026-12-07): superseded
+# sets are removed outright at the next pass; no archive folder exists.
