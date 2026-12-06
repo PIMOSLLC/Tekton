@@ -13,6 +13,23 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
+### Editor: the Save As dialog gains the format dropdown (and its icon tells the truth)
+
+- The copy dialog now reads the export axis through a **format dropdown**
+  (YAML: the data layer; JSON: the structured layer; HTML: the interactive
+  artifact; PDF: the print edition), with the dialog retitling itself per
+  choice: data formats read "Save a copy as…" while the artifact formats
+  read "Export the artifact as…" (the export copy does not touch the
+  document's saved state, and the confirm button says Export). The card
+  widens (max-w-xl) and the fields get the outlined treatment
+  (`tk-modal-dialog` inputs: visible border, hover, the shared focus ring)
+  so the file-name box plainly announces itself; the resolved file name
+  prints in full beneath it.
+- The nav's Save As… icon swaps FileDown for **SaveAll** (the two-floppy
+  copy mark) so it stops reading as a second download beside Export's tray;
+  EDITOR.md gains the verb table (Save / Save JSON / Save As… / Export in
+  one sentence).
+
 ### Editor: Save As carries the whole export contract
 
 - The "Save a copy as…" dialog widens from the two data layers to the full

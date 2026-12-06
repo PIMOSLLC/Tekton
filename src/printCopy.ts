@@ -2,12 +2,9 @@
  * openPrintableCopy — the Save-as PDF route: the saved copy IS the print
  * edition, so the browser's own print dialog (with the artifact's print
  * stylesheet) is the engine. The standalone page is staged in a hidden
- * iframe; the dialog the author gets offers "Save as PDF" as a first-class
+ * iframe (srcdoc: zero fetches, the artifact's zero-request rule honored);
+ * the dialog the author gets offers "Save as PDF" as a first-class
  * destination, with the document name suggested by the artifact's title.
- *
- * No headless engine, no client-side PDF writer: the same print stylesheet
- * the CLI's `render -f pdf` prints through, and the same artifact whose
- * zero-external-request rule keeps the pass network-free.
  */
 
 interface PrintHandle {
@@ -30,27 +27,24 @@ export function openPrintableCopy(name: string, html: string, doc: Document = wi
   frame.style.height = '100%';
   root.appendChild(frame);
   doc.body.appendChild(root);
-  const blob = new Blob([html], { type: 'text/html' });
-  const url = URL.createObjectURL(blob);
   const win = frame.contentWindow;
+  const onAfterPrint = () => root.remove();
   frame.addEventListener('load', () => {
     try {
       // The suggested filename rides the artifact's document title.
       if (frame.contentDocument) {
         frame.contentDocument.title = name.replace(/\.(pdf|html)$/i, '') || name;
       }
+      if (win) win.addEventListener('afterprint', onAfterPrint);
       win?.focus();
       win?.print();
+      // Some engines return from print() without firing afterprint (and the
+      // author may still be choosing): the stage persists; Esc-safe either
+      // way. Give print a beat, then re-clean on 'afterprint' only.
     } catch {
       /* a cross-context print refusal leaves the copy page open for Ctrl+P */
     }
-    // The blob URL is revoked once the dialog is dismissed; a generous
-    // delay keeps the source alive for slow print dialogs.
-    window.setTimeout(() => {
-      URL.revokeObjectURL(url);
-      root.remove();
-    }, 120_000);
   });
-  frame.src = url;
+  frame.setAttribute('srcdoc', html);
   return { root };
 }

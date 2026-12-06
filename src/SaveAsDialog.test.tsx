@@ -41,17 +41,29 @@ describe('SaveAsDialog — the deliberate copy', () => {
   });
 
   it('announces the chosen copy format and its per-format intent', () => {
-    renderDialog({ initialFormat: 'json' });
-    expect(screen.getByText('The same document in structured form (the machine payload).')).toBeDefined();
-    fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
+    renderDialog({ initialFormat: 'pdf' });
     expect(screen.getByText(/Save-as-PDF dialog follows/)).toBeDefined();
     expect(screen.getByText('sample-blueprint-standalone.pdf')).toBeDefined();
+  });
+
+  it('the format dropdown offers the export formats and announces its intent', () => {
+    const handlers = renderDialog({ initialFormat: 'json' });
+    const formatSelect = screen.getByTestId('save-as-format') as HTMLSelectElement;
+    expect(formatSelect.value).toBe('json');
+    expect(formatSelect.textContent).toContain('HTML: the interactive artifact');
+    expect(formatSelect.textContent).toContain('PDF: the print edition');
+    // switching to PDF announces the intent and resolves the family name
+    fireEvent.change(formatSelect, { target: { value: 'pdf' } });
+    expect(screen.getByText('sample-blueprint-standalone.pdf')).toBeDefined();
+    // and the choice rides the save
+    fireEvent.keyDown(screen.getByTestId('save-as-name'), { key: 'Enter' });
+    expect(handlers.onSave).toHaveBeenCalledWith('sample-blueprint-standalone.pdf', 'pdf');
   });
 
   it('Enter saves with the chosen format', () => {
     const handlers = renderDialog();
     fireEvent.change(screen.getByTestId('save-as-name'), { target: { value: 'Final Report' } });
-    fireEvent.click(screen.getByRole('button', { name: 'JSON' }));
+    fireEvent.change(screen.getByTestId('save-as-format'), { target: { value: 'json' } });
     fireEvent.keyDown(screen.getByTestId('save-as-name'), { key: 'Enter' });
     expect(handlers.onSave).toHaveBeenCalledWith('Final Report.json', 'json');
   });

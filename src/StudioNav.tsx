@@ -17,7 +17,7 @@ import {
   FilePlus2,
   FolderOpen,
   Save,
-  FileDown,
+  SaveAll,
   Braces,
 } from 'lucide-react';
 // The Tekton mark (a blueprint sheet — navy on paper): mirrored from
@@ -122,7 +122,7 @@ export function StudioNav(props: StudioNavProps) {
           />
           <NavItem
             expanded={expanded}
-            icon={<FileDown className="w-5 h-5 shrink-0" />}
+            icon={<SaveAll className="w-5 h-5 shrink-0" />}
             label="Save As…"
             hint="A copy under a chosen name"
             active={false}

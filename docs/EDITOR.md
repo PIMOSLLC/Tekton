@@ -39,6 +39,8 @@ canvas is always visible while you shape the document.
 | **Open** | `.yaml` (canonical) or `.json`, auto-detected; confirmed when the document is dirty |
 | **Save / Save JSON** | The naming contract: the blueprint's name IS its title, slugified; `slug.yaml` or `slug.json` re-derived from the live title (a retitle renames at the next save; the header chip follows the title live) |
 | **Save As…** | The deliberate copy: a name + format of your choice (YAML, JSON, interactive HTML, or PDF — an HTML copy is the standalone artifact, a PDF copy follows the browser's Save-as-PDF dialog), saved once; the blueprint's own name stays its title, and later saves keep following the title |
+
+The verbs in one sentence: **Save** writes the blueprint (YAML); **Save JSON** writes the same document structured; **Save As…** writes a *named* copy in any of the four formats (or exports the artifact under the name you type); **Export** ships the interactive pair (the artifact + the data layer) right now, named by the title.
 | **Dirty tracking** | Confirm-on-New/Open, `beforeunload` guard, and localStorage autosave; a restore boots **dirty**: restored work is unsaved work, kept honest by the chip |
 
 ## Authoring surfaces

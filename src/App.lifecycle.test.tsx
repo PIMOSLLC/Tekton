@@ -286,11 +286,13 @@ describe('App blueprint lifecycle', () => {
     ).toBe(false));
     fireEvent.click(screen.getByTitle('Save As…'));
     const dialog = await screen.findByRole('dialog');
-    expect(within(dialog).getByRole('button', { name: 'HTML' })).toBeDefined();
-    expect(within(dialog).getByRole('button', { name: 'PDF' })).toBeDefined();
+    const formatSelect = within(dialog).getByTestId('save-as-format') as HTMLSelectElement;
+    expect(formatSelect.value).toBe('yaml');
+    expect(formatSelect.textContent).toContain('HTML: the interactive artifact');
+    expect(formatSelect.textContent).toContain('PDF: the print edition');
     fireEvent.change(within(dialog).getByTestId('save-as-name'), { target: { value: 'Final Report' } });
-    fireEvent.click(within(dialog).getByRole('button', { name: 'HTML' }));
-    fireEvent.click(within(dialog).getByRole('button', { name: 'Save the copy' }));
+    fireEvent.change(formatSelect, { target: { value: 'html' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Export' }));
     await waitFor(() => expect(harness.saved.length).toBe(1));
     expect(harness.saved[0]?.name).toBe('Final Report-standalone.html');
 
@@ -298,8 +300,39 @@ describe('App blueprint lifecycle', () => {
     // print stage (the artifact in a hidden frame) appears for the dialog.
     fireEvent.click(screen.getByTitle('Save As…'));
     const dialog2 = await screen.findByRole('dialog');
-    fireEvent.click(within(dialog2).getByRole('button', { name: 'PDF' }));
-    fireEvent.click(within(dialog2).getByRole('button', { name: 'Save the copy' }));
+    fireEvent.change(within(dialog2).getByTestId('save-as-format'), { target: { value: 'pdf' } });
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(document.querySelector('[data-print-copy]')).not.toBeNull());
+    expect(harness.saved.length).toBe(1); // the pdf copy downloads nothing
+    const stage = document.querySelector('[data-print-copy]');
+    const frame = stage?.querySelector('iframe');
+    expect(frame).not.toBeNull();
+  });
+
+  it('Save As offers the four export formats: an HTML copy downloads the artifact, a PDF copy stages the print dialog', async () => {
+    await bootRecalled();
+    // the boot render must have produced the standalone page first
+    await waitFor(() => expect(
+      screen.getByTitle('Export').closest('button')?.disabled,
+    ).toBe(false));
+    fireEvent.click(screen.getByTitle('Save As…'));
+    const dialog = await screen.findByRole('dialog');
+    const formatSelect = within(dialog).getByTestId('save-as-format') as HTMLSelectElement;
+    expect(formatSelect.value).toBe('yaml');
+    expect(formatSelect.textContent).toContain('HTML: the interactive artifact');
+    expect(formatSelect.textContent).toContain('PDF: the print edition');
+    fireEvent.change(within(dialog).getByTestId('save-as-name'), { target: { value: 'Final Report' } });
+    fireEvent.change(formatSelect, { target: { value: 'html' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Export' }));
+    await waitFor(() => expect(harness.saved.length).toBe(1));
+    expect(harness.saved[0]?.name).toBe('Final Report-standalone.html');
+
+    // The PDF copy is the browser print route: nothing downloads; the
+    // print stage (the artifact in a hidden frame) appears for the dialog.
+    fireEvent.click(screen.getByTitle('Save As…'));
+    const dialog2 = await screen.findByRole('dialog');
+    fireEvent.change(within(dialog2).getByTestId('save-as-format'), { target: { value: 'pdf' } });
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'Export' }));
     await waitFor(() => expect(document.querySelector('[data-print-copy]')).not.toBeNull());
     expect(harness.saved.length).toBe(1); // the pdf copy downloads nothing
     const stage = document.querySelector('[data-print-copy]');
@@ -314,7 +347,10 @@ describe('App blueprint lifecycle', () => {
       const nameInput = within(dialog).getByTestId('save-as-name') as HTMLInputElement;
       expect(nameInput.value).toBe('sample-blueprint'); // the slug offered
       fireEvent.change(nameInput, { target: { value: 'Final Report' } });
-      fireEvent.click(within(dialog).getByRole('button', { name: 'JSON' }));
+      fireEvent.change(
+        within(dialog).getByTestId('save-as-format'),
+        { target: { value: 'json' } },
+      );
       expect(
         (within(dialog).getByRole('button', { name: 'Save the copy' }) as HTMLButtonElement)
           .disabled,

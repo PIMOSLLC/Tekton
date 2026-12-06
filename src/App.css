@@ -144,6 +144,36 @@
   padding: 2px 8px;
 }
 .tk-field { display: block; margin-bottom: 8px; }
+
+/* Dialog fields sit OUTSIDE the architect/inspector scoping, so they need
+   their own outlined treatment: a plainly visible boundary (the figure/ground
+   rule — a field is something you click into, it announces itself), plus the
+   shared focus ring. Without this the modal input rendered browser-default
+   and the file-name box looked like no field at all. */
+.tk-modal-dialog input,
+.tk-modal-dialog textarea {
+  display: block;
+  width: 100%;
+  background: var(--color-tekton-dark-bg-secondary);
+  border: 1px solid var(--color-tekton-dark-border);
+  border-radius: 7px;
+  color: var(--color-tekton-dark-text);
+  font-size: 0.82rem;
+  padding: 9px 11px;
+}
+.tk-modal-dialog input:hover,
+.tk-modal-dialog textarea:hover {
+  border-color: var(--color-tekton-dark-accent-interactive);
+}
+.tk-modal-dialog input:focus-visible,
+.tk-modal-dialog input:focus,
+.tk-modal-dialog textarea:focus-visible,
+.tk-modal-dialog textarea:focus,
+.tk-modal-dialog select:focus-visible {
+  outline: 2px solid var(--color-tekton-dark-accent-interactive);
+  outline-offset: 1px;
+  border-color: var(--color-tekton-dark-accent-interactive);
+}
 .tk-field span {
   display: block;
   font-size: 0.68rem;
