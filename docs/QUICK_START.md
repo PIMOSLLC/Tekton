@@ -11,7 +11,7 @@ shortest path from install to a first export; the user guide
 | Door | Command |
 |---|---|
 | **Desktop** | Install a release artifact; the current set (the Fedora rpm, the portable AppImage, the verify-gated Windows exe) lives in [releases/README.md](../releases/README.md) |
-| **Container** | `podman run -d -p 6041:6041 phoenix-tekton` → open `http://localhost:6041` (the release container carries the studio; usage notes in [releases/README.md](../releases/README.md)) |
+| **Container** | `podman run -d -p 6041:6041 phoenix-tekton` → open `http://localhost:6041` (or `docker run -d -p 6041:6041 phoenix-tekton`; the full guide: [CONTAINERS.md](CONTAINERS.md)) |
 | **Dev server** | `npm run dev` (port 6041) → `http://localhost:6041` |
 
 ## 2 · Your first document

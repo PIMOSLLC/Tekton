@@ -27,7 +27,13 @@ git clone https://github.com/PIMOSLLC/Tekton.git
 cd Tekton
 podman build -t phoenix-tekton .      # or: docker build -t phoenix-tekton .
 podman compose up -d                  # → open http://localhost:6041
+# Docker users: docker compose up -d
 ```
+
+**Or run the released container without building anything** (the OCI archive
+on the Release page loads with either engine): see
+**[docs/CONTAINERS.md](docs/CONTAINERS.md)**, the Docker + Podman container
+guide (studio, CLI, and the build-environment door).
 
 **Run the editor from source** (the wasm engine ships pre-built with the repo; refresh it with `npm run wasm` after engine changes):
 
@@ -94,6 +100,7 @@ Themes may be omitted entirely (you get the default palette, still linted), tune
 | [**docs/AUTHORING.md**](docs/AUTHORING.md) | The complete YAML authoring format: every field, the lane kinds, the theme token inventory, and the engine's structural rules |
 | [**docs/EDITOR.md**](docs/EDITOR.md) | The studio user guide: document lifecycle, panels, theme editor, contrast-lint workflows, and canvas controls |
 | [**docs/CLI.md**](docs/CLI.md) | The `tekton` CLI: commands, flags, output naming, exit behavior, and container usage |
+| [**docs/CONTAINERS.md**](docs/CONTAINERS.md) | The Docker + Podman container guide: run the released archive, build from source, the CLI one-mount run, and the build-environment door |
 | [**docs/ARCHITECTURE.md**](docs/ARCHITECTURE.md) | The five-layer architecture, the pure-engine contract, and how editor/CLI/desktop all ride the same engine |
 | [**docs/DESKTOP_RELEASES.md**](docs/DESKTOP_RELEASES.md) | Building the Windows exe from Linux: the frontend-embedding rule and the verify gate |
 | [**CONTRIBUTING.md**](CONTRIBUTING.md) | Dev setup, QA gates, conventions |

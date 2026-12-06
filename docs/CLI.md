@@ -94,7 +94,9 @@ tekton render  blueprints/*.yaml -f standalone -o dist/
 
 ## Container workflows
 
-The image carries the CLI; no native toolchain is needed on the host:
+The image carries the CLI; no native toolchain is needed on the host. The
+full Docker + Podman guide (the released archive, compose, the devtool door)
+lives in [CONTAINERS.md](CONTAINERS.md):
 
 ```sh
 podman build -t phoenix-tekton .

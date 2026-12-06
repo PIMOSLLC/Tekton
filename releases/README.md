@@ -18,17 +18,29 @@ shipped lives in [`docs/PUBLICATION_LOG.md`](../docs/PUBLICATION_LOG.md).
 **The two big binary releases live on the [GitHub Release page](https://github.com/PIMOSLLC/Tekton/releases)** for this tag (GitHub's git-blob limit is 100 MB; both exceed or crowd it):
 
 - **`phoenix-tekton_0.3.0_amd64.AppImage`**, the portable Linux desktop app (~110 MB): `chmod +x` and run (FUSE2, or unpack with `--appimage-extract`); same preview fix as the exe and the rpm
-- **`phoenix-tekton_0.3.0_oci.tar`**, **the container archive** (OCI format): the service blueprint studio + the `tekton` CLI in one image, loadable everywhere:
+- **`phoenix-tekton_0.3.0_oci.tar`**, **the container archive** (OCI format): the service blueprint studio + the `tekton` CLI in one image, loadable in either engine:
 
 ```sh
 sha256sum -c SHA256SUMS          # verify any download first
-podman load -i phoenix-tekton_0.3.0_oci.tar    # (docker load works too)
+podman load -i phoenix-tekton_0.3.0_oci.tar
 podman run -d -p 6041:6041 phoenix-tekton:0.3.0
 #   → the studio: http://localhost:6041
 podman run --rm -v ./out:/out -v .:/fixtures:Z phoenix-tekton:0.3.0 \
   tekton render /fixtures/my-blueprint.yaml -f standalone
 #   → a self-contained interactive blueprint HTML in ./out
 ```
+
+Docker mirrors of the same steps (the archive is engine-agnostic):
+
+```sh
+docker load -i phoenix-tekton_0.3.0_oci.tar
+docker run -d -p 6041:6041 phoenix-tekton:0.3.0
+docker run --rm -v ./out:/out -v .:/fixtures phoenix-tekton:0.3.0 \
+  tekton render /fixtures/my-blueprint.yaml -f standalone
+```
+
+The complete container guide (build-from-source, compose, the CLI one-mount
+run, the devtool build-environment door): [**docs/CONTAINERS.md**](../docs/CONTAINERS.md).
 
 - **The archive**: `releases/archive/` (local-only, gitignored for now). Every
   release pass moves its superseded predecessor here; retired binaries stay as

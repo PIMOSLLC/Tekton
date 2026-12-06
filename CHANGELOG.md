@@ -39,6 +39,21 @@ until 1.0.0 (document-format + PIN-integration stability).
   every pass; the README gains the real clone URL and the walkthrough rows
   in its documentation table.
 
+### Docs: the Docker + Podman container guide
+
+- New **CONTAINERS.md**: both engines documented as equals, from the
+  released OCI archive (verify, load, run, stop, upgrade) to build-from-
+  source and compose, the CLI one-mount run (with the SELinux `:Z` note and
+  its Docker mirror), the `phoenix-tekton-dev` build-environment door
+  ("see how it was all built"), a which-door-when table, and the three
+  classic troubleshooting answers. Beginners need no prior container
+  vocabulary: the terms are defined on first use.
+- The mirrors land where users actually look: the README quick start gains
+  the Docker line and the container-guide link, the quick start's boot
+  table offers the Docker door, CLI.md's container section points at the
+  guide, and releases/README.md's archive block carries full mirrored
+  load/run commands for both engines.
+
 ## [0.3.0] - 2026-10-15
 
 The card-accountability pass: the handoff becomes authorable (a document-
