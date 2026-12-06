@@ -15,6 +15,22 @@ structure counter in the footer.
 
 ---
 
+## 0 · The four exports, one glance
+
+Every blueprint exports as a matched set; the format is a choice per use:
+
+| Format | What it is | Where it comes from |
+|---|---|---|
+| **Interactive HTML** (`-standalone.html`) | The artifact: one file, opens anywhere, keyboard-complete, drawer, focus layer | **EXPORT** in the studio, or `tekton render -f standalone` |
+| **YAML** (`-document.yaml`) | The canonical authoring document; this IS the blueprint | **Save** in the studio, or the Export pair |
+| **JSON** (`-document.json`) | The same document in structured form (the machine payload) | **SAVE JSON**, the Data switch on Export, or `tekton render -f json` |
+| **PDF** (`-standalone.pdf`) | The print edition: same content, paper layout, made for handouts | **Preview → Print / Save PDF**, or `tekton render -f pdf` (needs a headless engine; the container image ships one) |
+
+The gate applies to all of them: an inaccessible theme refuses to render in
+any format.
+
+---
+
 ## 1 · Export the pair
 
 Nav (SHIP group) → **EXPORT**. Tekton writes two files:
@@ -62,6 +78,17 @@ Now verify the three promises in one minute:
 on the standalone file) produces the paper version: the print stylesheet
 collapses the interactive affordances into a clean document that keeps the
 grid, the lanes' separation lines, and the drawer content.
+
+Headless route (scripts and pipelines): the CLI prints the PDF for you when
+a Chromium-family engine is available:
+
+```sh
+tekton render my-blueprint.yaml -f pdf
+#   → my-blueprint-standalone.pdf
+```
+
+The container image ships Chromium, so the same command works inside
+`podman run` / `docker run` (see [CONTAINERS.md](CONTAINERS.md)).
 
 Good print setups: landscape, "Background graphics" enabled (so the lane
 tints print), margins default. The result is a handout that survives a

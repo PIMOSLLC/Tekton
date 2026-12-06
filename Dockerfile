@@ -49,8 +49,11 @@ RUN npm run build
 # ── Stage: runtime — static editor + CLI ─────────────────────────────────────
 # Debian, not Alpine: the CLI binary builds against glibc — a musl runtime
 # exec-fails it with a misleading "not found".
+# Chromium rides the runtime image: `tekton render -f pdf` prints the
+# standalone page through it (the artifact is zero-external-request, so the
+# print pass needs nothing beyond this binary).
 FROM node:22-bookworm-slim AS runtime
-RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates \
+RUN apt-get update && apt-get install -y --no-install-recommends wget ca-certificates chromium \
     && rm -rf /var/lib/apt/lists/* \
     && npm install -g serve@14
 COPY --from=builder-node /app/dist /app/dist

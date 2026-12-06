@@ -100,6 +100,18 @@ podman run --rm -v ./tekton-run:/out:Z phoenix-tekton:0.4.1 \
 #   → tekton-run/my-blueprint-standalone.html
 ```
 
+Beyond the interactive page, the image prints PDFs (Chromium ships inside it)
+and writes the structured JSON layer:
+
+```sh
+# the print edition (same content, paper layout)
+podman run --rm -v ./tekton-run:/out:Z phoenix-tekton:0.4.1 \
+  tekton render /out/my-blueprint.yaml -f pdf
+# the structured layer (round-trips into the studio)
+podman run --rm -v ./tekton-run:/out:Z phoenix-tekton:0.4.1 \
+  tekton render /out/my-blueprint.yaml -f json
+```
+
 - `validate` and `lint` run the same way (the full command reference lives in
   [CLI.md](CLI.md)).
 - Exit codes are the contract: a theme failing the WCAG AA gate exits 1, so a

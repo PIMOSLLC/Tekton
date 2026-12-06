@@ -97,6 +97,13 @@ podman run --rm -v "$ROOT/fixtures:/fixtures:Z" -v "$ROOT/out:/out:Z" "phoenix-t
   tekton render /fixtures/agentic-ai-ecommerce.yaml -f standalone -o "/out/release-${VER}.html"
 podman run --rm -v "$ROOT/fixtures:/fixtures:Z" "phoenix-tekton:${VER}" tekton validate /fixtures/agentic-ai-ecommerce.yaml
 podman run --rm -v "$ROOT/fixtures:/fixtures:Z" "phoenix-tekton:${VER}" tekton lint /fixtures/agentic-ai-ecommerce.yaml >/dev/null
+# The PDF axis: the runtime image carries chromium, so render -f pdf prints
+# through it; a zero-byte output is the loud failure.
+podman run --rm -v "$ROOT/out:/out:Z" -v "$ROOT/fixtures:/fixtures:Z" "phoenix-tekton:${VER}" \
+  tekton render /fixtures/agentic-ai-ecommerce.yaml -f pdf -o "/out/release-${VER}.pdf"
+PDF_BYTES=$(stat -c%s "$ROOT/out/release-${VER}.pdf" 2>/dev/null || echo 0)
+[[ "$PDF_BYTES" -gt 1000 ]] || { echo "pdf smoke FAILED: ${PDF_BYTES} bytes" >&2; exit 1; }
+echo "  pdf smoke: ok (${PDF_BYTES} bytes)"
 podman rm -f tekton-release-smoke >/dev/null 2>&1 || true
 podman run -d --name tekton-release-smoke -p 3060:6041 "phoenix-tekton:${VER}" >/dev/null
 sleep 3
