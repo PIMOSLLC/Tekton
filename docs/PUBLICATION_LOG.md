@@ -13,6 +13,30 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the v0.4.1 release pass (the centering patch)
+
+- `scripts/release.sh 0.4.1` completed green end-to-end (exit 0) after one
+  incoherent first attempt: a stale shared cargo cache mixed two serde
+  generations and failed a `tauri_utils` link; the cache wiped, everything
+  rebuilt fresh. Preflight (the four surfaces agree on 0.4.1) → the full QA
+  battery → the Windows exe rebuilt and re-gated
+  (`phoenix-tekton_0.4.1_x64.exe`, 4.0 MB) → the runtime container tagged
+  `0.4.1` + `latest` with CLI and editor smokes ok → the devtool door
+  image rebuilt → the release-page container archive
+  (`phoenix-tekton_0.4.1_oci.tar`, ~88 MB) saved → `SHA256SUMS` +
+  `RELEASES.txt` regenerated → the tag `v0.4.1` anchored on both remotes.
+- The pass is a PATCH: the canvas zoom cluster re-centers on the visible
+  canvas (the `min-width: auto` leak let the transformed blueprint's
+  natural width dictate the band's width; the band's center sat off-screen
+  right, so the tools read bottom-right). The native 0.4.1 bundles staged
+  ahead of the pass (`phoenix-tekton-0.4.1-1.x86_64.rpm` tracked;
+  `phoenix-tekton_0.4.1_amd64.AppImage` rides the release page). The
+  0.4.0 set archived mechanically into `releases/archive/`.
+- Owner steps outstanding: the v0.4.0/v0.4.1 GitHub Release pages (notes
+  drafted under /tmp on the build host: release-notes-v0.4.0.md and
+  release-notes-v0.4.1.md), attaching the exe/AppImage/OCI sets with the
+  Docker + Podman load/run notes, and the earlier pages' backfills.
+
 ## 2026-12-07: the v0.4.0 release pass (the walkthrough release)
 
 - `scripts/release.sh 0.4.0` completed green end-to-end (exit 0): preflight
