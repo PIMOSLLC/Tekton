@@ -38,7 +38,7 @@ canvas is always visible while you shape the document.
 | **Setup wizard** | Four steps: basics (eyebrow/title/intro), stages, lanes (the five classic defaults pre-filled). Cards land intentionally empty: the dashed amber slots *are* your work list; click one to create its card |
 | **Open** | `.yaml` (canonical) or `.json`, auto-detected; confirmed when the document is dirty |
 | **Save / Save JSON** | The naming contract: the blueprint's name IS its title, slugified; `slug.yaml` or `slug.json` re-derived from the live title (a retitle renames at the next save; the header chip follows the title live) |
-| **Save As…** | The deliberate copy: a name + format of your choice (YAML/JSON), saved once; the blueprint's own name stays its title, and later saves keep following the title |
+| **Save As…** | The deliberate copy: a name + format of your choice (YAML, JSON, interactive HTML, or PDF — an HTML copy is the standalone artifact, a PDF copy follows the browser's Save-as-PDF dialog), saved once; the blueprint's own name stays its title, and later saves keep following the title |
 | **Dirty tracking** | Confirm-on-New/Open, `beforeunload` guard, and localStorage autosave; a restore boots **dirty**: restored work is unsaved work, kept honest by the chip |
 
 ## Authoring surfaces

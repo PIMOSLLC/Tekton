@@ -13,6 +13,20 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
+### Editor: Save As carries the whole export contract
+
+- The "Save a copy as…" dialog widens from the two data layers to the full
+  format axis: **YAML · JSON · interactive HTML · PDF**. An HTML copy is the
+  same self-contained artifact the Export writes, under a chosen name; a
+  PDF copy stages the print dialog over the artifact (the browser's own
+  Save-as-PDF, no client-side writer; the engine's print stylesheet does
+  the layout). Naming follows the family contract: data copies keep
+  `name.yaml`/`name.json`, artifact copies carry `name-standalone.html` /
+  `name-standalone.pdf`; typed extensions are replaced, never doubled. The
+  dialog states each format's intent in one line before the choice, and
+  data copies still read the work "saved" while HTML/PDF copies remain
+  honest exports (the dirty dot stays truthful).
+
 ## [0.5.0] - 2026-12-07
 
 The four-format export release: the CLI's render axis now produces the

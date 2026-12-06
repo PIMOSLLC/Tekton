@@ -278,7 +278,36 @@ describe('App blueprint lifecycle', () => {
       );
     });
 
-    it('Save As writes the deliberate copy — and later saves keep following the title', async () => {
+    it('Save As offers the four export formats: an HTML copy downloads the artifact, a PDF copy stages the print dialog', async () => {
+    await bootRecalled();
+    // the boot render must have produced the standalone page first
+    await waitFor(() => expect(
+      screen.getByTitle('Export').closest('button')?.disabled,
+    ).toBe(false));
+    fireEvent.click(screen.getByTitle('Save As…'));
+    const dialog = await screen.findByRole('dialog');
+    expect(within(dialog).getByRole('button', { name: 'HTML' })).toBeDefined();
+    expect(within(dialog).getByRole('button', { name: 'PDF' })).toBeDefined();
+    fireEvent.change(within(dialog).getByTestId('save-as-name'), { target: { value: 'Final Report' } });
+    fireEvent.click(within(dialog).getByRole('button', { name: 'HTML' }));
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Save the copy' }));
+    await waitFor(() => expect(harness.saved.length).toBe(1));
+    expect(harness.saved[0]?.name).toBe('Final Report-standalone.html');
+
+    // The PDF copy is the browser print route: nothing downloads; the
+    // print stage (the artifact in a hidden frame) appears for the dialog.
+    fireEvent.click(screen.getByTitle('Save As…'));
+    const dialog2 = await screen.findByRole('dialog');
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'PDF' }));
+    fireEvent.click(within(dialog2).getByRole('button', { name: 'Save the copy' }));
+    await waitFor(() => expect(document.querySelector('[data-print-copy]')).not.toBeNull());
+    expect(harness.saved.length).toBe(1); // the pdf copy downloads nothing
+    const stage = document.querySelector('[data-print-copy]');
+    const frame = stage?.querySelector('iframe');
+    expect(frame).not.toBeNull();
+  });
+
+  it('Save As writes the deliberate copy — and later saves keep following the title', async () => {
       await bootRecalled();
       fireEvent.click(screen.getByTitle('Save As…'));
       const dialog = await screen.findByRole('dialog');

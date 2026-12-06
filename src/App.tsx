@@ -38,6 +38,7 @@ import { loadAppProfile, saveAppProfile, type AppProfile } from './platform/appP
 import { BuildCanvas } from './BuildCanvas';
 import { SetupWizardModal } from './SetupWizardModal';
 import { SaveAsDialog } from './SaveAsDialog';
+import { openPrintableCopy } from './printCopy';
 import { WelcomeModal } from './WelcomeModal';
 import { AppHeader } from './AppHeader';
 import { CanvasViewport } from './CanvasViewport';
@@ -384,12 +385,24 @@ export function App() {
    * does not change what later saves follow — the document just writes a
    * copy, and the work reads saved. */
   const saveCopy = useCallback(
-    async (name: string, format: 'yaml' | 'json') => {
+    (name: string, format: 'yaml' | 'json' | 'html' | 'pdf') => {
       if (!bp.doc) return;
-      const text = format === 'yaml' ? await bp.getYaml() : await bp.getJson();
-      await files.saveFile(name, text);
-      setSaveAsOpen(false);
-      bp.markSaved();
+      if (format === 'html' && bp.html) {
+        void files.saveFile(name, bp.html);
+        setSaveAsOpen(false);
+        return;
+      }
+      if (format === 'pdf' && bp.html) {
+        openPrintableCopy(name, bp.html);
+        setSaveAsOpen(false);
+        return;
+      }
+      void (async () => {
+        const text = format === 'yaml' ? await bp.getYaml() : await bp.getJson();
+        await files.saveFile(name, text);
+        setSaveAsOpen(false);
+        bp.markSaved();
+      })();
     },
     [bp],
   );

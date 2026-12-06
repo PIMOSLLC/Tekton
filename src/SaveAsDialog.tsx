@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ModalCard } from './ModalCard';
 
-export type SaveFormat = 'yaml' | 'json';
+export type SaveFormat = 'yaml' | 'json' | 'html' | 'pdf';
 
 export interface SaveAsDialogProps {
   open: boolean;
@@ -15,10 +15,28 @@ export interface SaveAsDialogProps {
 
 /** The extension is ALWAYS appended from the chosen format: an extensionless
  * download once made the browser append .txt (the bug the naming rule
- * exists for). A typed ".yaml"/".json" is replaced, never doubled. */
+ * exists for). A typed extension is replaced, never doubled. HTML and PDF
+ * copies carry the artifact's `-standalone` suffix so the pair-family stays
+ * name-consistent with the Export flow. */
 export function withFormatExtension(stem: string, format: SaveFormat): string {
-  const clean = stem.replace(/\.(ya?ml|json)$/i, '').trim();
-  return `${clean || 'blueprint'}${format === 'json' ? '.json' : '.yaml'}`;
+  const clean = stem
+    .replace(/\.(ya?ml|json|html?|pdf|standalone\.(html?|pdf))$/i, '')
+    .replace(/-standalone$/i, '')
+    .trim();
+  const base = `${clean || 'blueprint'}`;
+  if (format === 'json') return `${base}.json`;
+  if (format === 'yaml') return `${base}.yaml`;
+  if (format === 'html') return `${base}-standalone.html`;
+  return `${base}-standalone.pdf`;
+}
+
+/** Per-format copy hint — the copy dialog tells the author what each choice
+ * produces, in one line, before they choose it. */
+export function copyHint(format: SaveFormat): string {
+  if (format === 'yaml') return 'The canonical data layer. Saved in the chosen format.';
+  if (format === 'json') return 'The same document in structured form (the machine payload).';
+  if (format === 'html') return 'A portable interactive copy — the same artifact the Export writes, under this name.';
+  return 'The print edition: your browser\u2019s Save-as-PDF dialog follows this click.';
 }
 
 /**
@@ -62,7 +80,7 @@ export function SaveAsDialog({ open, initialName, initialFormat, onSave, onCance
         </p>
         <label className="tk-field">
           <span>File name</span>
-          <span className="tk-field-help">Saved in the chosen data format.</span>
+          <span className="tk-field-help">{copyHint(format)}</span>
           <input
             ref={input}
             type="text"
@@ -76,7 +94,7 @@ export function SaveAsDialog({ open, initialName, initialFormat, onSave, onCance
           />
         </label>
         <div className="flex bg-gray-900 rounded-md border border-gray-700 overflow-hidden w-fit my-4" role="group" aria-label="Copy format">
-          {(['yaml', 'json'] as const).map((f, i) => (
+          {(['yaml', 'json', 'html', 'pdf'] as const).map((f, i) => (
             <button
               key={f}
               type="button"
@@ -86,7 +104,7 @@ export function SaveAsDialog({ open, initialName, initialFormat, onSave, onCance
               aria-pressed={format === f}
               onClick={() => setFormat(f)}
             >
-              {f === 'yaml' ? 'YAML' : 'JSON'}
+              {f === 'yaml' ? 'YAML' : f === 'json' ? 'JSON' : f === 'html' ? 'HTML' : 'PDF'}
             </button>
           ))}
         </div>

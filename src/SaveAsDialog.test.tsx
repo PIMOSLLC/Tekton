@@ -32,6 +32,22 @@ describe('SaveAsDialog — the deliberate copy', () => {
     expect(withFormatExtension('  ', 'json')).toBe('blueprint.json');
   });
 
+  it('the export formats carry the artifact family naming', () => {
+    expect(withFormatExtension('report', 'html')).toBe('report-standalone.html');
+    expect(withFormatExtension('report', 'pdf')).toBe('report-standalone.pdf');
+    expect(withFormatExtension('report.html', 'html')).toBe('report-standalone.html');
+    expect(withFormatExtension('report.pdf', 'pdf')).toBe('report-standalone.pdf');
+    expect(withFormatExtension('Final Report-standalone', 'pdf')).toBe('Final Report-standalone.pdf');
+  });
+
+  it('announces the chosen copy format and its per-format intent', () => {
+    renderDialog({ initialFormat: 'json' });
+    expect(screen.getByText('The same document in structured form (the machine payload).')).toBeDefined();
+    fireEvent.click(screen.getByRole('button', { name: 'PDF' }));
+    expect(screen.getByText(/Save-as-PDF dialog follows/)).toBeDefined();
+    expect(screen.getByText('sample-blueprint-standalone.pdf')).toBeDefined();
+  });
+
   it('Enter saves with the chosen format', () => {
     const handlers = renderDialog();
     fireEvent.change(screen.getByTestId('save-as-name'), { target: { value: 'Final Report' } });
