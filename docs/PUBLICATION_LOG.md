@@ -13,6 +13,44 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the v0.4.0 release pass (the walkthrough release)
+
+- `scripts/release.sh 0.4.0` completed green end-to-end (exit 0): preflight
+  (the four surfaces agree on 0.4.0) → the full QA battery (engine tests,
+  editor typecheck + 165 editor specs, format check) → the Windows exe
+  rebuilt from the current tree, staged, and re-gated
+  (`releases/phoenix-tekton_0.4.0_x64.exe`, 4.0 MB) → the runtime container
+  tagged `0.4.0` + `latest` with CLI and editor smokes ok → the devtool
+  door image rebuilt (`phoenix-tekton-dev:latest`) → the release-page
+  container archive (`phoenix-tekton_0.4.0_oci.tar`, ~92 MB) saved and
+  stranger-verified (podman load, then the CLI validate + WCAG lint from
+  the loaded image) → `SHA256SUMS` + `RELEASES.txt` regenerated → the tag
+  `v0.4.0` anchored on both remotes.
+- The pass is a MINOR (0.4.0) on the user-visible editor arc (the load door
+  for outside-worked files riding with the docs): the four walkthrough
+  guides with studio screenshots, the Docker + Podman container guide
+  (`docs/CONTAINERS.md`, archived-image load/run for either engine, the CLI
+  one-mount run, and the devtool door), the release-neutral quick start,
+  and the real clone URL. The native Linux bundles staged ahead of the
+  pass so its manifest wrote complete: `phoenix-tekton-0.4.0-1.x86_64.rpm`
+  (tracked) and `phoenix-tekton_0.4.0_amd64.AppImage` (~98 MB, rides the
+  release page).
+- The 0.3.0 staged set archived mechanically into `releases/archive/` (the
+  doctrine's next live run; the deletion settled before the pass so rerun
+  preflights stayed green).
+- Two aborted attempts before green, both environmental: the root volume
+  filled to 100% during the QA battery (the linkers died of SIGBUS), and
+  the first container build hit an in-container GCC internal error under
+  the same pressure. Recovery per policy: unreferenced Podman images and
+  build cache pruned (the running stack and every referenced image were
+  untouched), regenerating caches cleared, 11 GB of headroom restored; no
+  artifact of either abort reached a remote.
+- Owner steps outstanding (no gh auth on this host yet): the v0.4.0 GitHub
+  Release page attaching the exe/AppImage/OCI set (with the Docker +
+  Podman load/run notes from CONTAINERS.md), the v0.1.1/v0.2.0/v0.3.0 page
+  backfills, and the public `main` mirror sync via
+  `scripts/publish-public.sh`.
+
 ## 2026-10-15: the v0.3.0 release pass (the authored handoff + the naming contract + the calm footer)
 
 - `scripts/release.sh 0.3.0` completed green end-to-end (exit 0): preflight
