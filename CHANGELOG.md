@@ -39,6 +39,9 @@ CLI capability arc.
   output.
 - The walkthrough export guide opens with the four-exports table; CLI.md
   documents the axes, CONTAINERS.md the container one-liners.
+- The release notes live in the repository now: `docs/RELEASE_NOTES/`
+  carries each tagged pass's GitHub page text (v0.4.0, v0.4.1, v0.5.0), so
+  the pages the release publishes are themselves published history.
 
 ## [0.4.1] - 2026-12-07
 
