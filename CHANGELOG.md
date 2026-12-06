@@ -29,6 +29,11 @@ Nothing queued yet.
   copy mark) so it stops reading as a second download beside Export's tray;
   EDITOR.md gains the verb table (Save / Save JSON / Save As… / Export in
   one sentence).
+- The nav's brand mark becomes a component with **theme-aware ink**: the
+  asset's baked hexes retire into two tokens
+  (`--color-tekton-mark-ink` / `--color-tekton-mark-accent`, branded
+  defaults at :root), any theme can remap the mark without touching the
+  file, and the tile keeps its paper look under every theme.
 
 ### Editor: Save As carries the whole export contract
 

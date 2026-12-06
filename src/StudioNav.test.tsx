@@ -57,12 +57,17 @@ describe('StudioNav — the icon-only rail (branding lives in the AppHeader)', (
     expect(screen.queryByText('TEKTON')).toBeNull();
   });
 
-  it('the anchor wears the Tekton mark (an img, not a glyph) in both states', () => {
+  it('the anchor wears the Tekton mark as a component (var-inked) in both states', () => {
     const collapsed = renderNav(false, () => {});
-    expect(collapsed.container.querySelector('img[src*="tekton-logo"]')).not.toBeNull();
+    const collapsedMark = collapsed.container.querySelector('svg.tk-mark');
+    expect(collapsedMark).not.toBeNull();
+    // theme-aware ink: the mark's colors resolve from the theme tokens,
+    // never baked hexes in the DOM
+    expect(collapsedMark?.querySelector('path')).not.toBeNull();
+    expect(collapsedMark?.innerHTML).toContain('tk-mark-ink');
     collapsed.unmount();
     const expanded = renderNav(true, () => {});
-    expect(expanded.container.querySelector('img[src*="tekton-logo"]')).not.toBeNull();
+    expect(expanded.container.querySelector('svg.tk-mark')).not.toBeNull();
     expanded.unmount();
   });
 

@@ -9,6 +9,19 @@
  * HTML is untouched by this file.
  */
 
+/* The Tekton mark (the nav logo tile): theme-aware ink. The asset carries
+   var() fallbacks with the original brand values, so a theme that overrides
+   these two custom properties restyles the mark without touching the file. */
+:root {
+  --color-tekton-mark-ink: #1b3954;    /* the sheet lines */
+  --color-tekton-mark-accent: #16ade1; /* the detail strokes */
+}
+
+/* The mark component's ink classes (src/TektonMark.tsx) */
+.tk-mark-ink { fill: var(--color-tekton-mark-ink); }
+.tk-mark-accent { fill: var(--color-tekton-mark-accent); }
+.tk-mark { display: block; }
+
 /* Dark chrome — PIN's midnight shell */
 [data-phoenix-theme='tekton-dark'],
 .phoenix-tekton-dark {

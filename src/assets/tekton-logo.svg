@@ -2,8 +2,8 @@
 <!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
 <svg width="800px" height="800px" viewBox="0 0 512 512" version="1.1" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <style type="text/css">
-	.st0{fill:#16ADE1;}
-	.st1{fill:#1B3954;}
+	.st0{fill:var(--color-tekton-mark-accent, #16ADE1);}
+	.st1{fill:var(--color-tekton-mark-ink, #1B3954);}
 </style>
 <g id="Layer_1"/>
 <g id="Layer_2">

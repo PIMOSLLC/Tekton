@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 // The Tekton mark (a blueprint sheet — navy on paper): mirrored from
 // Resources/logo; Vite inlines/copies it, containers never need the folder.
-import tektonLogo from './assets/tekton-logo.svg';
+import { TektonMark } from './TektonMark';
 
 export interface StudioNavProps {
   expanded: boolean;
@@ -75,7 +75,10 @@ export function StudioNav(props: StudioNavProps) {
           title={expanded ? 'Collapse navigation' : 'Expand navigation'}
           className="w-10 h-10 flex items-center justify-center rounded-lg bg-white shadow-sm hover:shadow-md hover:brightness-105 transition-all duration-300 ease-out motion-reduce:transition-none"
         >
-          <img src={tektonLogo} alt="" aria-hidden="true" className="w-7 h-7" />
+          {/* The mark is a component (var()-inked): its colors track the
+              theme tokens --color-tekton-mark-*; the fallbacks keep the
+              brand values even in a theme that remaps nothing. */}
+          <TektonMark className="w-7 h-7" />
         </button>
       </div>
 
