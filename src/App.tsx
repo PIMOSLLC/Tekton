@@ -870,8 +870,12 @@ export function App() {
               />
             )}
           </ExpandablePanel>
-        <main className="flex-1 flex flex-col min-h-0 relative">
-          <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <main className="flex-1 flex flex-col min-h-0 min-w-0 relative">
+          {/* min-w-0 twice: the transformed content's natural width must not
+              dictate the band's width (flex min-width:auto leak), or the band
+              outgrows the window and its true center — where the zoom tools
+              pin — sits off-screen to the right. */}
+          <div className="flex-1 min-h-0 min-w-0 flex flex-col overflow-hidden">
             {view === 'build' ? (
               bp.doc ? (
                 <>
