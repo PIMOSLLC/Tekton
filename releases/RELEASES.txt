@@ -1,3 +1,10 @@
+Build of 2026-12-05 @ dddf29b (release 0.5.0) — scripts/release.sh pass: the verify-gated
+exe rebuilt from the CURRENT tree; the version-tagged runtime container (0.5.0)
++ latest, CLI/editor smokes ok; the release-page container archive
+(phoenix-tekton_0.5.0_oci.tar — the durable artifact: podman/docker load)
+re-generated; the devtool door image rebuilt. Tag v0.5.0 anchored on both
+remotes. Full publication history: docs/PUBLICATION_LOG.md.
+
 Build of 2026-12-05 @ a226a71 (release 0.4.1) — scripts/release.sh pass: the verify-gated
 exe rebuilt from the CURRENT tree; the version-tagged runtime container (0.4.1)
 + latest, CLI/editor smokes ok; the release-page container archive

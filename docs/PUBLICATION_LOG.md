@@ -13,6 +13,37 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the v0.5.0 release pass (the four-format export release)
+
+- `scripts/release.sh 0.5.0` completed green end-to-end (exit 0): preflight
+  (the four surfaces agree on 0.5.0) → the full QA battery → the Windows
+  exe rebuilt and re-gated (`phoenix-tekton_0.5.0_x64.exe`, 4.0 MB) → the
+  runtime container tagged `0.5.0` + `latest` with four smokes (CLI render,
+  validate, lint, and the new PDF print, refused on a zero-byte output) →
+  the devtool door image rebuilt → the release-page container archive
+  (`phoenix-tekton_0.5.0_oci.tar`, ~88 MB) saved → `SHA256SUMS` +
+  `RELEASES.txt` regenerated → the tag `v0.5.0` anchored on both remotes.
+- The pass is a MINOR: the CLI render axis completes the export contract
+  (interactive HTML, JSON structured layer, PDF print edition) with
+  Chromium riding the runtime image; the pure engine is untouched. The
+  loaded shipped tar was stranger-verified: `podman load`, then the CLI
+  validate (5 stages × 8 lanes, 40 cards) and a container-printed PDF
+  (278 KB, `%PDF` header, printed by the image's own `/usr/bin/chromium`).
+- The native 0.5.0 bundles staged ahead of the pass; the 0.4.1 set
+  archived mechanically into `releases/archive/`.
+- Environmental recovery during this pass (recorded for the next one): the
+  build host's root volume again filled mid-pass (three aborted attempts),
+  fixed by moving the operator cargo cache onto tmpfs (a symlink at the
+  configured target-dir path: no repo change; the cache rebuilds each
+  boot) and staging Podman's blob temp-dir on tmpfs (`TMPDIR`); a flaky
+  system resolver (8.8.8.8) failed one base-image pull and was routed
+  around via the mirror.gcr.io pull + local retag. The release-notes
+  drafts moved into the repository (`docs/RELEASE_NOTES/`) and ship with
+  this tag.
+- Owner steps outstanding: the GitHub Release pages for v0.5.0/v0.4.1/
+  v0.4.0 + the earlier backfills (in-repo notes:
+  `docs/RELEASE_NOTES/*.md`), attaching each pass's exe/AppImage/OCI set.
+
 ## 2026-12-07: the v0.4.1 release pass (the centering patch)
 
 - `scripts/release.sh 0.4.1` completed green end-to-end (exit 0) after one
