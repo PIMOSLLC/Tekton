@@ -30,7 +30,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
   return (
     <ModalCard
       labelledBy="tk-welcome-title"
-      cardClassName="!max-w-3xl tk-welcome"
+      cardClassName="!max-w-4xl tk-welcome"
       scrimClassName="tk-fade-in"
       onEscape={() => props.onDismiss(neverAgain)}
     >
@@ -119,7 +119,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
           />
           <label
             htmlFor="tk-welcome-optout"
-            className="ml-2 block text-sm text-gray-200 cursor-pointer"
+            className="ml-2 block text-sm text-gray-200 cursor-pointer whitespace-nowrap"
           >
             Don&apos;t show this again
           </label>

@@ -13,6 +13,13 @@ until 1.0.0 (document-format + PIN-integration stability).
 
 Nothing queued yet.
 
+### Editor: the welcome invitation carries its aspect
+
+- The welcome modal widens to max-w-4xl: the three starts (wizard, example,
+  open-a-file) read as three choice-cards under the brand row instead of
+  squeezed tiles in a narrow column; padding, footer, and Esc behavior
+  unchanged.
+
 ### Editor: the Save As dialog gains the format dropdown (and its icon tells the truth)
 
 - The copy dialog now reads the export axis through a **format dropdown**
