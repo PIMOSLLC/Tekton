@@ -23,8 +23,9 @@ Nothing queued yet.
   blueprint alongside them, read as bottom-right on every ordinary window.
   The fix (`min-w-0` on the two flex items in the workspace chain) returns
   the band to the visible area and the tools to its center; verified live
-  (band = window minus the nav, tools center = band center). The v0.4.0
-  tag is immutable, so the fix rides the next pass.
+  (band = window minus the nav, tools center = band center). The
+  walkthrough screenshots were retaken so the guides carry the centered
+  cluster. The v0.4.0 tag is immutable, so the fix rides the next pass.
 
 ## [0.4.0] - 2026-12-07
 

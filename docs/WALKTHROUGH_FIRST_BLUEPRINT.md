@@ -42,7 +42,7 @@ welcome offers the same three doors again next boot.
 
 Before clicking anything, here is the whole studio in one picture:
 
-![The studio with the worked example loaded: navigation rail on the left, toolbar on top, the blueprint preview at 35 percent zoom, the lint terminal docked at the bottom, the status footer below it](assets/walkthrough-02-studio-example.jpeg)
+![The studio with the worked example loaded: navigation rail on the left, toolbar on top, the blueprint on the dot-grid workspace, the zoom cluster centered below it, the lint terminal docked at the bottom, the status footer under that](assets/walkthrough-02-studio-example.jpeg)
 
 Reading it from the edges inward:
 
