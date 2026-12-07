@@ -123,8 +123,14 @@ TAR_SIZE=$(du -h "releases/phoenix-tekton_${VER}_oci.tar" | cut -f1)
 
 # ── 3b. The staging manifest — regenerated every pass, never hand-edited ─────
 say "staging manifest"
+# The update-check manifest (platform/updateCheck reads it verbatim): the
+# machine twin of RELEASES.txt's newest row — one anonymous look per install.
+{
+  printf '{\n"version": "%s",\n"released": "%s",\n"notesUrl": "https://github.com/PIMOSLLC/Tekton/releases/tag/v%s"\n}\n' \
+    "$VER" "$(date +%F)" "$VER"
+} > version.json
 cd "$ROOT/releases"
-sha256sum -- $(ls -x phoenix-tekton_*_x64.exe phoenix-tekton_*.AppImage phoenix-tekton-*.rpm phoenix-tekton_*_oci.tar 2>/dev/null) > SHA256SUMS
+sha256sum -- $(ls -x phoenix-tekton_*_x64.exe phoenix-tekton_*.AppImage phoenix-tekton-*.rpm phoenix-tekton_*_oci.tar version.json 2>/dev/null) > SHA256SUMS
 # RELEASES.txt = the staged set's running narrative: each pass PREPENDS its row.
 {
   printf 'Build of %s @ %s (release %s) — scripts/release.sh pass: the verify-gated\nexe rebuilt from the CURRENT tree; the version-tagged runtime container (%s)\n+ latest, CLI/editor smokes ok; the release-page container archive\n(phoenix-tekton_%s_oci.tar — the durable artifact: podman/docker load)\nre-generated; the devtool door image rebuilt. Tag v%s anchored on both\nremotes. Full publication history: docs/PUBLICATION_LOG.md.\n\n' \

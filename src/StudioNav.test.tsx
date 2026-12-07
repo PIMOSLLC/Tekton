@@ -22,6 +22,8 @@ function renderNav(expanded: boolean, onToggle: () => void) {
       canSave
       onExport={() => {}}
       canExport
+      onCheckUpdates={() => {}}
+      onSendFeedback={() => {}}
     />,
   );
   return view;
@@ -33,6 +35,7 @@ describe('StudioNav — the icon-only rail (branding lives in the AppHeader)', (
     expect(screen.getByRole('group', { name: 'Document' })).toBeDefined();
     expect(screen.getByRole('group', { name: 'Author' })).toBeDefined();
     expect(screen.getByRole('group', { name: 'Ship' })).toBeDefined();
+    expect(screen.getByRole('group', { name: 'Studio' })).toBeDefined();
     // the workflow order: Canvas leads Author; Lint leads Ship
     const nav = screen.getByRole('navigation', { name: 'Studio navigation' });
     const labels = [...nav.querySelectorAll('.tk-nav-group')].map((g) => {
@@ -87,5 +90,99 @@ describe('StudioNav — the icon-only rail (branding lives in the AppHeader)', (
     expect(expanded.getAttribute('aria-expanded')).toBe('true');
     fireEvent.click(expanded);
     expect(toggle).toHaveBeenCalledOnce();
+  });
+});
+describe('StudioNav — the Studio group (the update check + the feedback door)', () => {
+  it('the group hosts the two studio doors in expanded form, after Ship', () => {
+    const onCheck = vi.fn();
+    const onFeedback = vi.fn();
+    const view = render(
+      <StudioNav
+        expanded
+        onToggleExpanded={() => {}}
+        openSection={null}
+        terminalOpen={false}
+        engineReady
+        engineError={false}
+        onToggleSection={() => {}}
+        onFocusCanvas={() => {}}
+        onToggleTerminal={() => {}}
+        onNew={() => {}}
+        onOpen={() => {}}
+        onSave={() => {}}
+        onSaveJson={() => {}}
+        onSaveAs={() => {}}
+        canSave
+        onExport={() => {}}
+        canExport
+        onCheckUpdates={onCheck}
+        onSendFeedback={onFeedback}
+      />,
+    );
+    fireEvent.click(screen.getByRole('button', { name: /check for updates/i }));
+    expect(onCheck).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole('button', { name: /send feedback/i }));
+    expect(onFeedback).toHaveBeenCalledTimes(1);
+    expect(view.container.textContent).toContain('See if a new release is out');
+    expect(view.container.textContent).toContain('Email or the public tracker');
+  });
+
+  it('a known newer release badges the check item; a quiet check carries no badge', () => {
+    const base = {
+      expanded: true,
+      onToggleExpanded: () => {},
+      openSection: null,
+      terminalOpen: false,
+      engineReady: true,
+      engineError: false,
+      onToggleSection: () => {},
+      onFocusCanvas: () => {},
+      onToggleTerminal: () => {},
+      onNew: () => {},
+      onOpen: () => {},
+      onSave: () => {},
+      onSaveJson: () => {},
+      onSaveAs: () => {},
+      canSave: true,
+      onExport: () => {},
+      canExport: true,
+      onCheckUpdates: () => {},
+      onSendFeedback: () => {},
+    } as const;
+    const withBadge = render(<StudioNav {...base} updateBadge="0.6.0" />);
+    expect(withBadge.getByLabelText(/check for updates: update 0.6.0 available/i)).toBeDefined();
+    withBadge.unmount();
+    const quiet = render(<StudioNav {...base} />);
+    expect(quiet.queryByLabelText(/update .* available/i)).toBeNull();
+  });
+
+  it('in the collapsed rail the doors keep title-case tooltips and no badge (no reflow)', () => {
+    const view = render(
+      <StudioNav
+        expanded={false}
+        onToggleExpanded={() => {}}
+        openSection={null}
+        terminalOpen={false}
+        engineReady
+        engineError={false}
+        onToggleSection={() => {}}
+        onFocusCanvas={() => {}}
+        onToggleTerminal={() => {}}
+        onNew={() => {}}
+        onOpen={() => {}}
+        onSave={() => {}}
+        onSaveJson={() => {}}
+        onSaveAs={() => {}}
+        canSave
+        onExport={() => {}}
+        canExport
+        onCheckUpdates={() => {}}
+        onSendFeedback={() => {}}
+        updateBadge="0.6.0"
+      />,
+    );
+    expect(view.getByTitle('Check for Updates')).toBeDefined();
+    expect(view.getByTitle('Send Feedback')).toBeDefined();
+    expect(view.queryByLabelText(/update 0.6.0 available/i)).toBeNull();
   });
 });

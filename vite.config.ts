@@ -8,6 +8,14 @@ import { join } from 'node:path';
 // network reaches it at http://<this-host>:6041 — 6041 is the editor's fixed
 // dev port.
 
+// The studio's build version (package.json) as a compile-time global — the
+// status footer's brand line, the engine chip, and the feedback/update
+// surfaces all read ONE source, so a release pass can never ship a stale
+// label again (the Build 0.3.0 mistake).
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const APP_VERSION = require('./package.json').version as string;
+
 // ALPHA logging contract (owner direction): runtime errors from editor sessions
 // land in logs/runtime.log. index.html's beacon posts here; Vite's dev log is
 // mirrored to logs/dev-server.log by scripts/dev-server.sh. Headless build
@@ -39,6 +47,9 @@ function runtimeErrorCollector(): { name: string; configureServer(server: ViteDe
 
 export default defineConfig({
   plugins: [react(), runtimeErrorCollector()],
+  define: {
+    __APP_VERSION__: JSON.stringify(APP_VERSION),
+  },
   server: {
     host: '0.0.0.0',
     port: 6041,

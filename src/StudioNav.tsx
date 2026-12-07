@@ -19,6 +19,8 @@ import {
   Save,
   SaveAll,
   Braces,
+  RefreshCw,
+  MessageSquare,
 } from 'lucide-react';
 // The Tekton mark (a blueprint sheet — navy on paper): mirrored from
 // Resources/logo; Vite inlines/copies it, containers never need the folder.
@@ -45,6 +47,11 @@ export interface StudioNavProps {
   canSave: boolean;
   onExport(): void;
   canExport: boolean;
+  /** The STUDIO group: the update check's one surface + the feedback door. */
+  onCheckUpdates(): void;
+  onSendFeedback(): void;
+  /** When a newer release is known, the check item carries its badge. */
+  updateBadge?: string | null;
 }
 
 /**
@@ -184,6 +191,25 @@ export function StudioNav(props: StudioNavProps) {
             onClick={props.onExport}
           />
         </NavGroup>
+        <NavGroup label="Studio" expanded={expanded} hairline>
+          <NavItem
+            expanded={expanded}
+            icon={<RefreshCw className="w-5 h-5 shrink-0" />}
+            label="Check for Updates"
+            hint="See if a new release is out"
+            active={false}
+            onClick={props.onCheckUpdates}
+            badge={props.updateBadge ?? undefined}
+          />
+          <NavItem
+            expanded={expanded}
+            icon={<MessageSquare className="w-5 h-5 shrink-0" />}
+            label="Send Feedback"
+            hint="Email or the public tracker"
+            active={false}
+            onClick={props.onSendFeedback}
+          />
+        </NavGroup>
       </div>
     </nav>
   );
@@ -194,14 +220,21 @@ export function StudioNav(props: StudioNavProps) {
 function NavGroup({
   label,
   expanded,
+  hairline,
   children,
 }: {
   label: string;
   expanded: boolean;
+  /** The Studio group closes the menu with a hairline (it is not workflow). */
+  hairline?: boolean;
   children: ReactNode;
 }) {
   return (
-    <div role="group" aria-label={label} className="tk-nav-group">
+    <div
+      role="group"
+      aria-label={label}
+      className={hairline ? 'tk-nav-group tk-nav-group-studio' : 'tk-nav-group'}
+    >
       {expanded && <div className="tk-nav-group-label">{label}</div>}
       {children}
     </div>
@@ -215,10 +248,12 @@ interface NavItemProps {
   hint: string;
   active: boolean;
   disabled?: boolean;
+  /** The update badge ("0.6.0") — a release exists; the door is the check. */
+  badge?: string;
   onClick(): void;
 }
 
-function NavItem({ expanded, icon, label, hint, active, disabled, onClick }: NavItemProps) {
+function NavItem({ expanded, icon, label, hint, active, disabled, badge, onClick }: NavItemProps) {
   // ONE geometry, all properties numerically interpolable: the button is
   // always `w-full h-10` inside an always-`px-2` row (collapsed: exactly 40px
   // wide — the icon centers by arithmetic, never by discrete justify/margin
@@ -248,6 +283,14 @@ function NavItem({ expanded, icon, label, hint, active, disabled, onClick }: Nav
         <span className="block text-[11px] font-bold uppercase tracking-tight truncate">{label}</span>
         <span className="block text-[9px] text-gray-500 truncate">{hint}</span>
       </span>
+      {badge && expanded && (
+        <span
+          className="font-mono text-[8px] tracking-widest text-emerald-300 bg-emerald-400/10 border border-emerald-400/30 rounded-full px-1.5 py-0.5 shrink-0"
+          aria-label={`${label}: update ${badge} available`}
+        >
+          {badge}
+        </span>
+      )}
     </>
   );
 

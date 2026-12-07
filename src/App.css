@@ -1542,3 +1542,98 @@ body.is-panel-resizing {
 @media (prefers-reduced-motion: reduce) {
   .tk-status-tooltip { transition: none; }
 }
+
+/* ── The studio group's surfaces: the update card, the kv row, and the
+   feedback doors — shared by UpdateModal and FeedbackModal; the tinted card
+   carries the accent's scarcity (it only ever means "new release"). ── */
+.tk-update-new {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgb(59 130 246 / 0.4);
+  background: linear-gradient(135deg, rgb(37 99 235 / 0.16), rgb(59 130 246 / 0.05));
+  max-height: 9rem;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.tk-update-kv {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--color-tekton-dark-input, #0b121b);
+  border: 1px solid var(--color-tekton-dark-border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+.fb-door {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  background: var(--color-tekton-dark-input, #0b121b);
+  border: 1px solid var(--color-tekton-dark-border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  color: #f3f4f6;
+  transition: border-color 150ms ease-out, background-color 150ms ease-out;
+}
+.fb-door:hover { border-color: var(--color-tekton-dark-accent-interactive); background: #111b2c; }
+.fb-door:focus-visible {
+  outline: 2px solid var(--color-tekton-dark-accent-interactive);
+  outline-offset: 1px;
+}
+.fb-door-ic {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--color-tekton-dark-panel, #1f2937);
+  border: 1px solid var(--color-tekton-dark-border);
+  display: grid;
+  place-items: center;
+  color: #9ca3af;
+}
+/* The update light: an accent glow that never sits among the quiet LEDs —
+   it IS the passive update surface, clickable, keyboard-reachable. */
+.tk-status-item-update {
+  cursor: pointer;
+  color: #bfdbfe;
+}
+.tk-status-item-update .tk-status-led {
+  background: var(--tk-status-info);
+  box-shadow: 0 0 5px var(--tk-status-info);
+  animation: tk-update-glow 2s ease-in-out infinite;
+}
+@keyframes tk-update-glow {
+  0%, 100% { box-shadow: 0 0 4px rgb(59 130 246 / 0.4); }
+  50% { box-shadow: 0 0 9px rgb(59 130 246 / 0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tk-status-item-update .tk-status-led { animation: none; }
+}
+/* The Studio group closes the nav menu with a hairline: it hosts the
+   update check + feedback doors (not workflow verbs). */
+.tk-nav-group-studio {
+  position: relative;
+  margin-top: 10px;
+  padding-top: 2px;
+}
+.tk-nav-group-studio::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: var(--color-tekton-dark-border);
+}
+.tk-status-item-update .tk-status-label {
+  font-variant-numeric: tabular-nums;
+}

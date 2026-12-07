@@ -19,6 +19,9 @@ export interface AppProfile {
   showSetupOnStart: boolean;
   /** Editor per-section panel widths in px (clamped by the panel's bounds). */
   panelWidths: Record<string, number>;
+  /** The update check's footprint: last manifest look (ISO) + opt-out. */
+  lastUpdateCheckIso?: string;
+  updateOptOut?: boolean;
 }
 
 const DEFAULTS: AppProfile = {
@@ -48,6 +51,14 @@ export function loadAppProfile(): AppProfile {
                 ),
               ) as Record<string, number>)
             : {},
+          lastUpdateCheckIso:
+            typeof parsed['lastUpdateCheckIso'] === 'string'
+              ? (parsed['lastUpdateCheckIso'] as string)
+              : undefined,
+          updateOptOut:
+            typeof parsed['updateOptOut'] === 'boolean'
+              ? (parsed['updateOptOut'] as boolean)
+              : undefined,
         }
       : { ...DEFAULTS };
     if (legacy && Object.keys(profile.panelWidths).length === 0) {

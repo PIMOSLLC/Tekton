@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { StatusFooter, type StatusItem } from './StatusFooter';
 import { Clock } from 'lucide-react';
 
@@ -38,5 +38,29 @@ describe('StatusFooter', () => {
     // Every light is reachable and labelled (hover or keyboard focus).
     expect(screen.getByLabelText('autosave: 09:18:36 AM — status success')).toBeDefined();
     expect(screen.getByLabelText('engine: WASM — status success')).toBeDefined();
+  });
+
+  describe('the update light', () => {
+    it('absent while the check is quiet — the capsule stays exactly the shipped lights', () => {
+      render(<StatusFooter items={[item('engine', 'WASM')]} brand="b" />);
+      expect(screen.queryByRole('listitem', { name: /update .* available/i })).toBeNull();
+    });
+
+    it('a known newer release raises one clickable, keyboard-reachable light', () => {
+      const onClick = vi.fn();
+      render(
+        <StatusFooter
+          items={[item('engine', 'WASM')]}
+          brand="b"
+          update={{ version: '0.6.0', onClick }}
+        />,
+      );
+      const light = screen.getByRole('listitem', {
+        name: 'Update 0.6.0 is available — view the release',
+      });
+      expect(light.className).toContain('tk-status-item-update');
+      fireEvent.click(light);
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
   });
 });

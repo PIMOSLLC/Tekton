@@ -24,5 +24,6 @@ src-tauri/gen/
 !/releases/README.md
 !/releases/*.exe
 !/releases/*.rpm
+!/releases/version.json
 # The archive doctrine is retired (owner direction 2026-12-07): superseded
 # sets are removed outright at the next pass; no archive folder exists.
