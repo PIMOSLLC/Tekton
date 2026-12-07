@@ -11,6 +11,23 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+### Editor: the STUDIO group — the studio gains a voice and an update door
+
+- **Check for Updates** rides the rail's new Studio group (after a hairline,
+  following Ship): the studio's ONLY network call — one anonymous look at
+  `releases/version.json`. At boot: at most once per 24h, never a popup — a
+  newer release raises a clickable footer light (UPDATE · 0.6.0) and a badge
+  on the rail item; the rail verb opens the modal (installed / latest /
+  releases door / Skip — remind me on boot). Downloads stay manual;
+  `podman pull phoenix-tekton:latest` for containers; PIN hosts never
+  self-check (Nexus manages updates). The release pass now writes the
+  manifest beside RELEASES.txt (`scripts/release.sh`).
+- **Send Feedback** is the second door: two choices that send nothing from
+  the app — the user's mail app (subject pre-filled:
+  `Phoenix Tekton <version> · standalone — feedback`) or
+  `github.com/PIMOSLLC/Tekton/issues`. The blueprint never leaves the box;
+  the attached context is version + host mode, nothing else.
+
 ### Editor: the build label reads the release
 
 - The status footer's brand line and the engine chip's tooltip hardcoded the

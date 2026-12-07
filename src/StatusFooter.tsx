@@ -27,9 +27,11 @@ export interface StatusFooterProps {
   brand: string;
   /** Left-side document context line (the active document's eyebrow). */
   context?: string;
+  /** The update light — present only when a newer release is known. */
+  update?: { version: string; onClick(): void } | null;
 }
 
-export function StatusFooter({ items, brand, context }: StatusFooterProps) {
+export function StatusFooter({ items, brand, context, update }: StatusFooterProps) {
   return (
     <footer
       className="tk-status-footer"
@@ -48,6 +50,26 @@ export function StatusFooter({ items, brand, context }: StatusFooterProps) {
         {items.map((item) => (
           <StatusIndicator key={item.id} item={item} />
         ))}
+        {update && (
+          <button
+            type="button"
+            className="tk-status-item tk-status-item-update"
+            role="listitem"
+            onClick={update.onClick}
+            aria-label={`Update ${update.version} is available — view the release`}
+          >
+            <span className="tk-status-led" />
+            <span className="tk-status-label">
+              update · <strong>{update.version}</strong>
+            </span>
+            <div className="tk-status-tooltip" role="tooltip">
+              <div className="tk-status-tooltip-title">Update {update.version}</div>
+              <div className="tk-status-tooltip-line">
+                The rail's Check for Updates opens the details — downloads stay manual.
+              </div>
+            </div>
+          </button>
+        )}
       </div>
     </footer>
   );

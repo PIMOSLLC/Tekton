@@ -17,7 +17,8 @@ canvas is always visible while you shape the document.
 
 - **StudioNav**: collapsible, a 56px icon rail or a 240px labeled menu. The
   menu groups: **Document** (New · Open · Save · Save JSON · Save As…),
-  **Author** (Visual Architect · YAML · Theme), and **Ship** (Export).
+  **Author** (Visual Architect · YAML · Theme), and **Ship** (Export), then
+  **Studio** (Check for Updates · Send Feedback) after a hairline.
 - **AppHeader**: brand + the document's identity. The blueprint's NAME is its
   title, slugified, updated live while you type. The chip is the **rename
   door**: one click opens the Visual Architect focused on the Title field.
@@ -28,7 +29,16 @@ canvas is always visible while you shape the document.
   gap or use the resize affordance; widths persist per session profile).
 - **StatusFooter**: always-visible verdict row. The WCAG light (the
   contrast-lint state at a glance), engine status, and the editor's quiet
-  telemetry.
+  telemetry. When a newer release is known, one clickable **update light**
+  rides the row (UPDATE · <version>): the passive surface of the update
+  check — the details live behind the rail's **Check for Updates**.
+
+## The studio group
+
+| Action | Behavior |
+|---|---|
+| **Check for Updates** | The studio's ONLY network call: one anonymous look at `releases/version.json`. At boot it runs at most once per 24h (throttled by the app profile) and never pops up — a newer release raises the footer light and a badge on the rail item. The rail verb opens the modal: what's installed, what's latest, and the doors (release notes / releases page, or Skip — remind me on boot). Downloads stay manual; containers update via `podman pull phoenix-tekton:latest`; PIN/Nexus hosts never self-check (the toolkit manages updates). |
+| **Send Feedback** | Two doors that send nothing from the app: **email the studio** (your mail app opens with `Phoenix Tekton <version> · standalone — feedback` pre-filled) or the **public tracker** (github.com/PIMOSLLC/Tekton/issues). The blueprint never leaves the box — the attached context is the version and host mode, nothing else. |
 
 ## Document lifecycle
 

@@ -48,6 +48,14 @@ import { ExpandablePanel, clampPanelWidth } from './ExpandablePanel';
 import { StudioNav } from './StudioNav';
 import { LintTerminal } from './LintTerminal';
 import { ThemeEditor } from './ThemeEditor';
+import { UpdateModal } from './UpdateModal';
+import { FeedbackModal } from './FeedbackModal';
+import {
+  checkDue,
+  checkForUpdate,
+  isPinHost,
+  type UpdateManifest,
+} from './platform/updateCheck';
 import { VisualArchitect } from './VisualArchitect';
 import { StatusFooter, type StatusItem } from './StatusFooter';
 import './index.css';
@@ -154,6 +162,58 @@ export function App() {
   const [wizardOpen, setWizardOpen] = useState(false);
   /** Save As — the deliberate-copy dialog (a nav verb; the dialog owns the draft). */
   const [saveAsOpen, setSaveAsOpen] = useState(false);
+  /** The STUDIO group: the update check's surface + the feedback door. */
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
+  type UpdateUi = {
+    status: 'idle' | 'checking' | 'current' | 'available';
+    manifest: UpdateManifest | null;
+  };
+  const [updateUi, setUpdateUi] = useState<UpdateUi>({ status: 'idle', manifest: null });
+  /** The one look the studio makes: manifest in, phases settled, footprints
+   * the profile. User-initiated (the rail verb) always re-checks now; the
+   * boot pass rides the profile's 24h quiet period. */
+  const runUpdateCheck = useCallback(async (openModal: boolean) => {
+    if (isPinHost()) return; // PIN: Nexus owns updates (the check stays silent)
+    if (openModal) setUpdateModalOpen(true);
+    setUpdateUi({ status: 'checking', manifest: null });
+    const result = await checkForUpdate(__APP_VERSION__);
+    setUpdateUi({
+      status: result.kind === 'available' ? 'available' : 'current',
+      manifest: result.kind === 'available' ? result.manifest : null,
+    });
+    // One honest footprint per look — the quiet period starts now.
+    updateProfile({ lastUpdateCheckIso: new Date().toISOString() });
+  }, [updateProfile]);
+  /** The boot pass: NEVER a popup — at most one throttled look that raises
+   * the passive light. The rail verb is the interactive path. Tests never
+   * call the internet: the vitest mode gates the live boot pass away. */
+  useEffect(() => {
+    if (isPinHost() || import.meta.env.MODE === 'test') return;
+    if (!checkDue(profile)) return;
+    let cancelled = false;
+    void (async () => {
+      const result = await checkForUpdate(__APP_VERSION__);
+      if (cancelled) return;
+      if (result.kind === 'available') {
+        setUpdateUi({ status: 'available', manifest: result.manifest });
+      } else {
+        setUpdateUi((prev) => (prev.status === 'available' ? prev : { status: 'current', manifest: null }));
+      }
+      updateProfile({ lastUpdateCheckIso: new Date().toISOString() });
+    })();
+    return () => { cancelled = true; };
+    // Boot-once: the profile read must not re-run the network look.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  /** The update modal's release doors: the manifest's https URL when the
+   * newer release has a story, else the repo's releases page. */
+  const releaseUrl = updateUi.manifest?.notesUrl
+    ?? 'https://github.com/PIMOSLLC/Tekton/releases';
+  const openReleasePage = useCallback(() => {
+    window.open(releaseUrl, '_blank', 'noopener,noreferrer');
+  }, [releaseUrl]);
   /** The rename door's token: bumping it focuses the Architect's Title field. */
   const [focusTitleToken, setFocusTitleToken] = useState(0);
   /** The name edit door: one click from the header's name chip to its field. */
@@ -573,7 +633,7 @@ export function App() {
         ledPulse: engineReady,
         value: engineReady ? 'WASM' : bp.renderError ? 'Error' : 'Loading',
         tooltip: [
-          'blueprint-core v0.5.0 · wasm32 · in-browser',
+          'blueprint-core v' + __APP_VERSION__ + ' · wasm32 · in-browser',
           'render + lint + validate, single 4.4KB module',
           bp.renderError ? 'render gate blocked — see the canvas' : 'pipeline: serialize → render/lint/validate',
         ],
@@ -674,6 +734,9 @@ export function App() {
         canSave={bp.dirty && bp.doc !== null}
         onExport={() => void exportBlueprint()}
         canExport={bp.html !== null}
+        onCheckUpdates={() => void runUpdateCheck(true)}
+        onSendFeedback={() => setFeedbackOpen(true)}
+        updateBadge={updateUi.status === 'available' ? (updateUi.manifest?.version ?? null) : null}
       />
 
 
@@ -980,9 +1043,14 @@ export function App() {
         {/* status footer — the PIN pattern, taller (44px): ALL status lights live
             here, including the engine connection light (moved out of the nav) */}
         <StatusFooter
-          brand="Phoenix Tekton · 2026 · Build 0.5.0"
+          brand={`Phoenix Tekton · 2026 · Build ${__APP_VERSION__}`}
           context={bp.doc?.meta.eyebrow ?? '—'}
           items={statusItems}
+          update={
+            updateUi.status === 'available' && updateUi.manifest
+              ? { version: updateUi.manifest.version, onClick: () => void runUpdateCheck(true) }
+              : null
+          }
         />
       </div>
       </div>
@@ -1024,6 +1092,17 @@ export function App() {
         onSave={(name, format) => void saveCopy(name, format)}
         onCancel={() => setSaveAsOpen(false)}
       />
+      {/* The STUDIO group's doors: the update check + the feedback choice */}
+      <UpdateModal
+        open={updateModalOpen}
+        status={updateUi.status === 'idle' ? 'current' : updateUi.status}
+        installedLabel={`Build ${__APP_VERSION__}`}
+        manifest={updateUi.manifest}
+        onOpenRelease={openReleasePage}
+        onSkip={() => setUpdateModalOpen(false)}
+        onClose={() => setUpdateModalOpen(false)}
+      />
+      <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />
       <ConfirmationModal
         isOpen={dialog !== null}
         title={dialog?.title ?? ''}
