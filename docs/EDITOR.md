@@ -40,6 +40,9 @@ canvas is always visible while you shape the document.
 | **Check for Updates** | The studio's ONLY network call: one anonymous look at `releases/version.json`. At boot it runs at most once per 24h (throttled by the app profile) and never pops up — a newer release raises the footer light and a badge on the rail item. The rail verb opens the modal: what's installed, what's latest, and the doors (release notes / releases page, or Skip — remind me on boot). Downloads stay manual; containers update via `podman pull phoenix-tekton:latest`; PIN/Nexus hosts never self-check (the toolkit manages updates). |
 | **Send Feedback** | Two doors that send nothing from the app: **email the studio** (your mail app opens with `Phoenix Tekton <version> · standalone — feedback` pre-filled) or the **public tracker** (github.com/PIMOSLLC/Tekton/issues). The blueprint never leaves the box — the attached context is the version and host mode, nothing else. |
 
+![The Studio group in the expanded rail: Check for Updates (with its release badge) and Send Feedback, after a hairline](../design/mockups/tekton-studio-group.png)
+
+![The update door as the user sees it: installed vs latest, the release story, manual downloads — never an auto-update](../design/mockups/tekton-update-available.png)
 ## Document lifecycle
 
 | Action | Behavior |

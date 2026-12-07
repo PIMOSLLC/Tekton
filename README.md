@@ -18,6 +18,30 @@ A service blueprint in Tekton is a grid: **stages** are the columns (the flow of
 
 ![The Tekton studio — the build canvas with the example blueprint, the architect panel open](design/mockups/tekton-default.png)
 
+## Updates & feedback — the studio stays in touch
+
+The rail's **Studio** group (bottom of the expanded menu) keeps the app honest
+about its own state without the app *ever* phoning home:
+
+- **Check for Updates** — the studio's **only network call**: one anonymous
+  look at the release manifest, at boot at most once a day, never a popup.
+  A newer release raises a clickable `UPDATE · <version>` light in the status
+  footer and a badge on the rail item; the rail verb opens the details.
+  Downloads stay **manual** (the exe/rpm ships on the
+  [Release page](https://github.com/PIMOSLLC/Tekton/releases); containers:
+  `podman pull phoenix-tekton:latest`).
+- **Send Feedback** — two doors that send nothing from the app: your own mail
+  app (subject pre-filled with the version) or the
+  [public tracker](https://github.com/PIMOSLLC/Tekton/issues). The blueprint
+  never leaves the box.
+
+![The expanded rail with the Studio group — Check for Updates carries the release badge; the status footer glows the update light](design/mockups/tekton-studio-group.png)
+
+![The update check: a newer release is out — manual downloads, no auto-update](design/mockups/tekton-update-available.png)
+
+![The feedback door: email the studio or open the public tracker — nothing leaves the box](design/mockups/tekton-send-feedback.png)
+
+
 ## Quick start
 
 **Run the studio in a container** (no native toolchain needed):
