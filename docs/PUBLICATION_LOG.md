@@ -13,6 +13,33 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the 0.6.0 pass — the studio-voice release tags on both remotes
+
+- **The pass.** `scripts/release.sh 0.6.0` green end-to-end: engine QA, the
+  verify-gated Windows exe (cross-compiled, embedded-frontend gate before
+  and after staging), the version-tagged runtime container (0.6.0 + latest)
+  and the devtool door image, all four smokes (CLI render, validate, lint,
+  PDF print at 278540 bytes, the editor page at HTTP 200), and the staging
+  manifest. Tag `v0.6.0` anchored on both remotes.
+- **The staged set**: `phoenix-tekton_0.6.0_x64.exe` (8.5M), the Fedora rpm
+  `phoenix-tekton-0.6.0-1.x86_64.rpm`, `phoenix-tekton_0.6.0_amd64.AppImage`
+  (native tauri build), the durable `phoenix-tekton_0.6.0_oci.tar`, and the
+  machine manifest `releases/version.json` — the update door's address.
+  Every hash in `releases/SHA256SUMS` stranger-verified (`sha256sum -c`).
+- **The pass's detours, for the record**: the first run died on a rustc
+  SIGSEGV (memory was ample; a flake — the retry built clean); two container
+  retries hit Docker Hub's anonymous pull rate limit mirrored through
+  `public.ecr.aws` (node:22-alpine, node:22-bookworm-slim, rust:1-slim
+  pre-mirrored, then the pass built from cache). One release.sh fix landed
+  with the pass: `version.json` writes into `releases/` (the first pass put
+  it at the repo root; moved and the script path-corrected).
+- **What moved:** the release bump + docs-pictures commits, the pass, the
+  staged set, and this log landed on `public-ready` and pushed to the
+  internal origin; the mirror sync followed through `scripts/publish-public.sh`
+  (content gates + the full battery + fast-forward-only push to `main`).
+- **The GitHub Release page** (tag v0.6.0 + the exe attachment) is the
+  owner's manual step — notes ready at `docs/RELEASE_NOTES/v0.6.0.md`.
+
 ## 2026-12-07: the studio gains a voice — the STUDIO group, the update door, the feedback door
 
 - **The studio-voice arc.** The rail's menu grows its **Studio** group

@@ -128,7 +128,7 @@ say "staging manifest"
 {
   printf '{\n"version": "%s",\n"released": "%s",\n"notesUrl": "https://github.com/PIMOSLLC/Tekton/releases/tag/v%s"\n}\n' \
     "$VER" "$(date +%F)" "$VER"
-} > version.json
+} > "$ROOT/releases/version.json"
 cd "$ROOT/releases"
 sha256sum -- $(ls -x phoenix-tekton_*_x64.exe phoenix-tekton_*.AppImage phoenix-tekton-*.rpm phoenix-tekton_*_oci.tar version.json 2>/dev/null) > SHA256SUMS
 # RELEASES.txt = the staged set's running narrative: each pass PREPENDS its row.
