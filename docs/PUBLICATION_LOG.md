@@ -13,6 +13,27 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the studio gains a voice — the STUDIO group, the update door, the feedback door
+
+- **The studio-voice arc.** The rail's menu grows its **Studio** group
+  (Document · Author · Ship · Studio, after a hairline): **Check for
+  Updates** — the studio's ONLY network call, one anonymous look at
+  `releases/version.json`, throttled to one boot look per 24h, never a
+  popup — a newer release raises the clickable footer light (UPDATE ·
+  0.6.0) and the rail badge; the rail verb opens the honest modal and
+  downloads stay manual. **Send Feedback**: two doors that send nothing
+  from the app — the user's mail app (subject pre-filled with version +
+  host mode) or `github.com/PIMOSLLC/Tekton/issues`; the blueprint never
+  leaves the box. The release pass ships `version.json` beside
+  `RELEASES.txt` from now on; the CSP gains exactly one pinned host;
+  `__APP_VERSION__` unifies the build label. PIN hosts never self-check
+  (Nexus owns updates). Verified live in the running app headless
+  (available / current / feedback states).
+- **What moved:** the arc landed on `scope-feedback-updates`, merged to
+  `public-ready`, pushed to the internal origin; the mirror sync followed
+  through `scripts/publish-public.sh` (content gates + the full battery +
+  fast-forward-only push to `main`).
+
 ## 2026-12-07: the app captures its own face (mockups → real screenshots)
 
 - **The change.** The repo's public UI imagery was October's hand-drawn SVG
