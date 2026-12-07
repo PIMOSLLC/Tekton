@@ -13,6 +13,20 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the release-hygiene sweep (docs + the staged exe)
+
+- **The sweep.** The `[Unreleased]` tracker stops denying its own queue
+  ("Nothing queued yet." beneath six queued editor sections); the archive
+  doctrine's own landing gained its tracker bullet; the release narrative
+  drops its echoed 0.4.1 row; the agent guide's header re-dates
+  (v0.5.0, 2026-12-07). The staged 0.5.0 exe joins the tracked set its
+  manifest already hashed (the exe row in `releases/SHA256SUMS` finally has
+  its byte-for-byte match committed beside it).
+- **What moved:** the sweep landed on `public-ready` and pushed to the
+  internal origin; the mirror sync followed through
+  `scripts/publish-public.sh` (content gates + the full battery +
+  fast-forward-only push to `main`).
+
 ## 2026-12-07: the archive doctrine amendment (owner direction) — 1.2 GB retired
 
 - **The archive folder is retired.** Owner direction replaces 2026-10-15's

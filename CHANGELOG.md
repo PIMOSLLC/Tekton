@@ -11,7 +11,21 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
-Nothing queued yet.
+### Release: the archive doctrine retires — superseded staged sets remove outright
+
+- A release pass now DELETES the superseded staged set outright (owner
+  direction, 2026-12-07, replacing the archive doctrine): `docs/RELEASE_NOTES/`,
+  the GitHub Release pages, and the repo's committed `SHA256SUMS` rows carry
+  the record; any retired artifact rebuilds verified from its tag.
+  The 1.2G box archive of six retired sets left the build host, and the
+  manifest globs never see retired files.
+
+### Docs: the release-hygiene sweep
+
+- The `[Unreleased]` tracker stops denying its own queue ("Nothing queued
+  yet." beneath six queued sections); the release narrative drops its echoed
+  0.4.1 row; the staged 0.5.0 exe joins the tracked set its manifest already
+  hashed; the agent guide's header re-dates (v0.5.0, 2026-12-07).
 
 ### Editor: the welcome invitation carries its aspect
 
