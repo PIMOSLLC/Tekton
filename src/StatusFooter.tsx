@@ -65,7 +65,7 @@ export function StatusFooter({ items, brand, context, update }: StatusFooterProp
             <div className="tk-status-tooltip" role="tooltip">
               <div className="tk-status-tooltip-title">Update {update.version}</div>
               <div className="tk-status-tooltip-line">
-                The rail's Check for Updates opens the details — downloads stay manual.
+                The rail's Check for Updates opens the details: downloads stay manual.
               </div>
             </div>
           </button>

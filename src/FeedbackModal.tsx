@@ -11,7 +11,7 @@ export const ISSUES_URL = 'https://github.com/PIMOSLLC/Tekton/issues';
 
 /** The prefilled subject: version + host mode, nothing else. */
 export function feedbackSubject(version: string, hostMode: string): string {
-  return `Phoenix Tekton ${version} · ${hostMode} — feedback`;
+  return `Phoenix Tekton ${version} · ${hostMode} feedback`;
 }
 
 export function feedbackMailto(version: string, hostMode: string): string {
@@ -39,7 +39,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
           Send feedback
         </h2>
         <p className="text-[11px] text-gray-500 mb-5">
-          Your blueprint never leaves the box. Pick the door — the studio
+          Your blueprint never leaves the box. Pick the door: the studio
           pre-fills the version so the note starts useful.
         </p>
 
@@ -53,7 +53,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                 Email the studio
               </b>
               <span className="block text-[10px] text-gray-500 leading-relaxed">
-                Your mail app opens with the subject pre-filled — add your own story.
+                Your mail app opens with the subject pre-filled: add your own story.
               </span>
             </span>
           </a>
@@ -72,7 +72,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
                 Open the public tracker
               </b>
               <span className="block text-[10px] text-gray-500 leading-relaxed">
-                github.com/PIMOSLLC/Tekton/issues — the running record of what to
+                github.com/PIMOSLLC/Tekton/issues: the running record of what to
                 fix, request, or build next.
               </span>
             </span>
@@ -82,7 +82,7 @@ export function FeedbackModal({ open, onClose }: FeedbackModalProps) {
         <div className="tk-update-kv" role="group" aria-label="What the note carries">
           <span className="font-mono text-[10px] tracking-widest text-gray-500">ATTACHED</span>
           <strong className="font-mono text-[10.5px] text-gray-200">
-            version {version} · {hostMode} — nothing else
+            version {version} · {hostMode}: nothing else
           </strong>
         </div>
 

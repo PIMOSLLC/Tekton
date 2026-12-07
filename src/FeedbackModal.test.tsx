@@ -6,12 +6,12 @@ describe('FeedbackModal — the studio\u2019s feedback door', () => {
   it('the mail door prefills version + host mode in an encoded subject, body empty of content', () => {
     const href = feedbackMailto('0.5.0', 'standalone');
     expect(href.startsWith('mailto:info@phoenixinceptionsmediallc.com')).toBe(true);
-    expect(decodeURIComponent(href)).toContain('subject=Phoenix Tekton 0.5.0 · standalone — feedback');
+    expect(decodeURIComponent(href)).toContain('subject=Phoenix Tekton 0.5.0 · standalone feedback');
     expect(decodeURIComponent(href)).toContain('body=');
   });
 
   it('the subject carries nothing from the document', () => {
-    expect(feedbackSubject('0.6.0', 'Nexus')).toBe('Phoenix Tekton 0.6.0 · Nexus — feedback');
+    expect(feedbackSubject('0.6.0', 'Nexus')).toBe('Phoenix Tekton 0.6.0 · Nexus feedback');
     expect(feedbackSubject('0.6.0', 'Nexus')).not.toMatch(/blueprint|yaml|stage/i);
   });
 
@@ -29,7 +29,7 @@ describe('FeedbackModal — the studio\u2019s feedback door', () => {
     render(<FeedbackModal open onClose={vi.fn()} />);
     expect(screen.getByText(/Never leaves the box/i)).toBeDefined();
     expect(screen.getByRole('group', { name: /what the note carries/i }).textContent)
-      .toMatch(/version .* — nothing else/);
+      .toMatch(/version .*: nothing else/);
   });
 
   it('Esc and Close both hand the layer back', () => {

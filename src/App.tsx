@@ -1099,7 +1099,7 @@ export function App() {
         installedLabel={`Build ${__APP_VERSION__}`}
         manifest={updateUi.manifest}
         onOpenRelease={openReleasePage}
-        onSkip={() => setUpdateModalOpen(false)}
+        onCancel={() => setUpdateModalOpen(false)}
         onClose={() => setUpdateModalOpen(false)}
       />
       <FeedbackModal open={feedbackOpen} onClose={() => setFeedbackOpen(false)} />

@@ -16,8 +16,8 @@ export interface UpdateModalProps {
   manifest: UpdateManifest | null;
   /** The manual door: the release page (available phasing). */
   onOpenRelease(): void;
-  /** "Skip" — close now; the next boot check re-raises the light. */
-  onSkip(): void;
+  /** "Cancel": close now; the next boot check re-raises the light. */
+  onCancel(): void;
   onClose(): void;
 }
 
@@ -43,7 +43,7 @@ export function UpdateModal(props: UpdateModalProps) {
 
         {status === 'current' && (
           <p className="text-[11px] text-gray-500 mb-5" role="status">
-            The studio checked the release manifest once — the only network call
+            The studio checked the release manifest once: the only network call
             it ever makes. Nothing auto-downloads; nothing was sent.
           </p>
         )}
@@ -58,7 +58,7 @@ export function UpdateModal(props: UpdateModalProps) {
               {manifest.version}
             </span>
             <p className="text-[11px] text-gray-400 leading-relaxed">
-              <strong className="text-gray-300">{manifest.released}</strong> — read the
+              <strong className="text-gray-300">{manifest.released}</strong>: read the
               notes on the release page. Downloads stay{' '}
               <strong className="text-gray-300">manual</strong>: grab the exe or rpm
               there, or{' '}
@@ -79,10 +79,10 @@ export function UpdateModal(props: UpdateModalProps) {
           {available && (
             <button
               type="button"
-              onClick={props.onSkip}
-              className="text-[10px] text-gray-500 uppercase tracking-widest hover:text-gray-300 transition-colors"
+              onClick={props.onCancel}
+              className="py-2.5 px-4 border border-gray-600 text-gray-300 font-black uppercase tracking-widest text-[10px] rounded-xl hover:bg-gray-700 transition-all motion-reduce:transition-none"
             >
-              Skip — remind me on boot
+              Cancel
             </button>
           )}
           <span className="flex-1" />

@@ -11,6 +11,15 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+### Editor: the new dialogs shed their em dashes; the update card cancels
+
+- The three 0.6.0 dialogs speak the scrubbed voice (colon and paren
+  phrasing, no em dashes): the welcome invitation's three choice-cards, the
+  update card's story line, and the feedback door (including the mailto
+  subject, which reads `Phoenix Tekton <version> · <host> feedback`). The
+  update card's ghost "Skip" becomes a plain **Cancel** beside View notes /
+  View release; the footer light's tooltip follows. Patch-bound (0.6.1).
+
 ## [0.6.0] - 2026-12-07
 
 The studio gains a voice: an **update door** (one anonymous manifest look,

@@ -64,7 +64,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
             </h3>
           </div>
           <p className="mt-2 text-xs text-gray-200 leading-relaxed">
-            A guided tour through tagline, title, stages, and lanes — your
+            A guided tour through tagline, title, stages, and lanes: your
             blueprint opens ready to fill.
           </p>
         </button>
@@ -83,7 +83,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
             </h3>
           </div>
           <p className="mt-2 text-xs text-gray-200 leading-relaxed">
-            Open the agentic AI e-commerce example — a complete, published
+            Open the agentic AI e-commerce example: a complete, published
             blueprint to learn from.
           </p>
         </button>
@@ -102,7 +102,7 @@ export function WelcomeModal(props: WelcomeModalProps) {
             </h3>
           </div>
           <p className="mt-2 text-xs text-gray-200 leading-relaxed">
-            Load a <code>.yaml</code>/.json document worked outside the app —
+            Load a <code>.yaml</code>/.json document worked outside the app:
             hand-written, exported earlier, or shared with you.
           </p>
         </button>
