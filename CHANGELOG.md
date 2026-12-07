@@ -11,6 +11,16 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+## [0.6.0] - 2026-12-07
+
+The studio gains a voice: an **update door** (one anonymous manifest look,
+never an auto-download — a newer release raises a footer light and a rail
+badge) and a **feedback door** (email or the public tracker; the blueprint
+never leaves the box). The four-format UI polish arcs ride along: the Save As
+dialog's format dropdown, the theme-aware brand mark, the widened welcome
+invitation, honest build labels, and the release notes read the release. A
+minor: every queued arc was user-visible.
+
 ### Editor: the STUDIO group — the studio gains a voice and an update door
 
 - **Check for Updates** rides the rail's new Studio group (after a hairline,
@@ -43,6 +53,9 @@ until 1.0.0 (document-format + PIN-integration stability).
   canvas focus view, and the Save-As format dialog) replace October's
   hand-drawn SVG mockups — retired outright, generator script with them;
   README embeds the real build canvas.
+- The studio group joins the picture set: the updated rail with its badge,
+  the update modal's current and available states, and the feedback door
+  capture the new surfaces. README gains the Updates & feedback tour.
 
 ### Release: the archive doctrine retires — superseded staged sets remove outright
 
@@ -133,7 +146,6 @@ CLI capability arc.
 - The release notes live in the repository now: `docs/RELEASE_NOTES/`
   carries each tagged pass's GitHub page text (v0.4.0, v0.4.1, v0.5.0), so
   the pages the release publishes are themselves published history.
-
 ## [0.4.1] - 2026-12-07
 
 The centering patch: the canvas zoom cluster re-centers on the canvas you

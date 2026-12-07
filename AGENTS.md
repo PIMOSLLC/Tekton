@@ -197,4 +197,4 @@ The `tekton` binary builds via `cargo run -p tekton-cli -- <args>` in the worksp
 ---
 
 **Last Updated:** 2026-12-07
-**Project:** Phoenix Tekton v0.5.0
+**Project:** Phoenix Tekton v0.6.0
