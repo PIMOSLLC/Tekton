@@ -13,6 +13,25 @@ and this log tracks everything that moves to either remote. The split mirror:
 Entries are listed newest first and appended over time, never rewritten.
 This log publishes with the repository, so entries stay host-neutral.
 
+## 2026-12-07: the app captures its own face (mockups → real screenshots)
+
+- **The change.** The repo's public UI imagery was October's hand-drawn SVG
+  mockups (`design/mockups/*.svg`, drawn October 12), stale against the
+  shipped 0.5.0 editor (the load door, the Save-As format dialog, the
+  theme-aware mark, the live stat previews all missing). The studio now
+  photographs itself: five fresh 1440×900 captures driven headless
+  (Firefox BiDi at exact viewport, the Plus Jakarta Sans / JetBrains Mono
+  fonts installed user-level) replace them — welcome, default, rail
+  expanded, canvas focus, Save As. The drawn trio and their generator
+  retired outright; README embeds the real build canvas.
+- **The companion fix.** The status footer and engine tooltip stopped
+  hardcoding "Build 0.3.0" and read the release (0.5.0) — the captures
+  would have enshrined the stale label otherwise.
+- **What moved:** the captures and the fix landed on `public-ready` and
+  pushed to the internal origin; the mirror sync followed through
+  `scripts/publish-public.sh` (content gates + the full battery +
+  fast-forward-only push to `main`).
+
 ## 2026-12-07: the release-hygiene sweep (docs + the staged exe)
 
 - **The sweep.** The `[Unreleased]` tracker stops denying its own queue

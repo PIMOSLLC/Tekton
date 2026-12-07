@@ -11,6 +11,22 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+### Editor: the build label reads the release
+
+- The status footer's brand line and the engine chip's tooltip hardcoded the
+  stale version ("Phoenix Tekton · 2026 · Build 0.3.0" and
+  "blueprint-core v0.3.0") while the workspace and the engine sat at 0.5.0;
+  both now read the release (Build 0.5.0, blueprint-core v0.5.0).
+
+### Docs: the app captures its own face — real screenshots replace the drawn mockups
+
+- The studio's public face refreshes from the app itself: five fresh
+  1440×900 captures (the boot invitation with its three choice-cards, the
+  default studio with the architect panel, the expanded rail menu, the
+  canvas focus view, and the Save-As format dialog) replace October's
+  hand-drawn SVG mockups — retired outright, generator script with them;
+  README embeds the real build canvas.
+
 ### Release: the archive doctrine retires — superseded staged sets remove outright
 
 - A release pass now DELETES the superseded staged set outright (owner
