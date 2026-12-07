@@ -741,9 +741,9 @@ export function App() {
 
 
       <div className="flex-1 flex flex-col min-w-0">
-        {/* Toolbar (PIN-style slim header): OUTPUT controls (document
-            identity lives in the app header) + the always-visible LOAD door
-            for the working loop — the same Open flow the nav carries. */}
+        {/* Toolbar (PIN-style slim header): OUTPUT controls ONLY — every element
+            is a control (the standalone announcement chip retires with the
+            header's twin; the footer's FORMAT light is the single home). */}
         <div className="h-12 flex items-center gap-3 px-4 border-b border-gray-700 bg-gray-900 shrink-0">
           <button
             type="button"
@@ -754,14 +754,6 @@ export function App() {
             <FolderOpen className="w-3.5 h-3.5" aria-hidden="true" />
             Load YAML
           </button>
-          {/* Output format is no longer a choice — the CMS fragment was removed
-              at the public cut; the chip announces the fixed state. */}
-          <span
-            className="px-3 py-1.5 text-[11px] font-semibold bg-gray-800 border border-gray-700 rounded-md text-gray-300"
-            title="Output format: standalone — the complete self-contained document (h1). Publish or share it as-is."
-          >
-            Standalone
-          </span>
           <div className="flex bg-gray-800 rounded-md border border-gray-700 overflow-hidden" role="group" aria-label="View mode">
             <button
               type="button"

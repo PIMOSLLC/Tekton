@@ -17,10 +17,11 @@ export interface AppHeaderProps {
  * AppHeader — the standalone app's brand bar (owner direction: PIN embeds
  * Tekton as a toolkit module under PIN's own header; the standalone web +
  * desktop experiences need a full identity header of their own). It carries
- * ONLY brand + document identity — controls keep their homes (nav = document
- * lifecycle, toolbar = output format chip, footer = status lights) so no control
- * ever has two canonical locations. The App shell does not render it in
- * PIN-host mode (`__PIN_HOST__`), where PIN's chrome already sits on top.
+ * ONLY brand + document identity — no controls, no announcements (the export
+ * format's single home is the footer's FORMAT light; before 0.6.1 the header
+ * ALSO said "Standalone" in chip chrome and read as a button the owner
+ * rightly rejected). The App shell does not render it in PIN-host mode
+ * (`__PIN_HOST__`), where PIN's chrome already sits on top.
  */
 export function AppHeader({ docName, dirty, lastAutosave, dotState, onNameClick }: AppHeaderProps) {
   const nameTitle = dirty
@@ -66,13 +67,6 @@ export function AppHeader({ docName, dirty, lastAutosave, dotState, onNameClick 
           <NameBadge dirty={dirty} lastAutosave={lastAutosave} dotState={dotState} />
         </span>
       )}
-      <span
-        className="ml-auto text-[9px] font-mono text-gray-500 uppercase tracking-widest"
-        data-testid="format-tag"
-        title="Standalone export: the complete self-contained document (h1) — publish or share it as-is."
-      >
-        Standalone
-      </span>
     </header>
   );
 }

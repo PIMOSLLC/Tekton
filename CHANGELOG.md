@@ -11,6 +11,17 @@ with its version and date. Docs/tests/tooling-only moves = patch; every
 user-visible arc = minor; breaking document/export contracts = minor-major
 until 1.0.0 (document-format + PIN-integration stability).
 
+### Editor: the standalone chips retire; the footer's FORMAT light speaks alone
+
+- The export format was announced TWICE in chip chrome (the header's
+  "Standalone" pill beside the document name AND the toolbar's between Load
+  YAML and Build/Preview); owner direction: both read as buttons. Both
+  retire: the header is pure identity (brand + document name + save state),
+  the toolbar carries only controls, and the footer's `FORMAT · STANDALONE`
+  light is the announcement's single home. Tests follow: the header
+  specifies "no format chip; the footer light carries it". Patch-bound
+  (rides 0.6.1).
+
 ### Editor: the new dialogs shed their em dashes; the update card cancels
 
 - The three 0.6.0 dialogs speak the scrubbed voice (colon and paren

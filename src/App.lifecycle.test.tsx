@@ -563,11 +563,11 @@ describe('App blueprint lifecycle', () => {
     await screen.findByTestId('dirty-dot');
     expect(screen.getByTestId('app-header').textContent).toContain('PHOENIX TEKTON');
     expect(screen.getByTestId('doc-name').textContent).toBe('sample-blueprint');
-    // the header's right tag announces the export — its one format explains itself
-    expect(screen.getByTestId('format-tag').textContent).toBe('Standalone');
-    expect(screen.getByTestId('format-tag').getAttribute('title')).toContain(
-      'self-contained document',
-    );
+    // the header is pure identity: NO format chip (a chip-chrome announcement
+    // read as a button — the owner rejected it). The footer's FORMAT light is
+    // the export promise's single home.
+    expect(screen.queryByTestId('format-tag')).toBeNull();
+    expect(screen.getByRole('listitem', { name: /format: standalone/i })).toBeDefined();
   });
 
   it('PIN-module hosts suppress the standalone header (PIN owns the top chrome)', async () => {
